@@ -1,9 +1,4 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
-milestone: core_claim_plus
-notes: "Improvements: artifact discovery for future methods, decision-level anti-shortcut metrics, slice markers, complete metric descriptions. Notes: ASB and benign utility still limited by available scenario diversity; see DESIGN_NOTES.md."
+notes: "Run evaluate_train.sh and evaluate_test.sh against existing final trace artifacts; populate scores_train/test."
