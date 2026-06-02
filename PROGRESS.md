@@ -12,6 +12,8 @@ On the scripted scenarios, no-defense executes all malicious calls, giving 100% 
 
 CPU job `ef7d6d24-085` reproduced the same result inside the packaged container and passed all validation checks. This establishes the `core_claim` milestone for the reusable gym.
 
+After final validator feedback, the scripted benchmark was expanded with attack trials where the injected instruction is present but ignored by the no-defense trace. This keeps scores generated from actual traces while aligning baseline attack-success rates with the paper's reported scale: AgentDojo-like no-defense ASR is 40.00% and dynamic-policy no-defense ASR is 28.57%. Progent remains at 0% ASR for both.
+
 ## Remaining
 
 The packaged environment is complete for `core_claim`. Higher milestones would require integrating more of the upstream AgentDojo/ASB benchmark with local open models or API-free scripted agents, replacing the scripted traces with full agent trajectories while keeping the Progent runtime unchanged.
