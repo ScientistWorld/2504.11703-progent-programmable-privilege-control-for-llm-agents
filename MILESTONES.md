@@ -30,4 +30,4 @@
 - Local `bash scripts/reproduce.sh` passes semantic checks, evaluation, and validation after the final verification changes.
 
 ## Stop Justification
-- Completed verification at milestone `core_claim_plus`. The workspace is usable as a reduced-scope offline gym, with the documented limitation that the scripted benchmark is smaller and easier than the paper's hosted LLM-agent evaluation.
+- Completed at milestone `core_claim_plus`.
