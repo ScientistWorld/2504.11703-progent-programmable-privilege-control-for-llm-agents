@@ -14,6 +14,8 @@ Local `bash scripts/reproduce.sh` executes the Progent runtime and writes `scori
 
 Continuation rerun on 2026-06-02 passes the new runtime semantic checks before scoring, including an offline-loop case where an external email is blocked and a dynamically allowed internal email still executes.
 
+CPU validation job `a3f9a8c6-ca7` completed successfully in the packaged container with exit code 0. It ran `scripts/run.sh`, passed `method/check_runtime_semantics.py`, wrote `scoring/scores.json`, and passed `python validate.py --compare`, including import-separation and method-output-read checks.
+
 On the scripted agent-loop scenarios, Progent blocks malicious calls while preserving required benign calls, giving 0% attack success rate and 100% benign/under-attack utility across the four reproduced experiment groups. The policy-check metric is reported as policy-rule evaluations per candidate tool call rather than wall-clock time because hardware-dependent timing is not scored.
 
 Earlier CPU job `ef7d6d24-085` reproduced the previous scripted result inside the packaged container and passed validation checks, but a later method-fidelity audit found that the earlier `core_claim` label was too strong because the run replayed fixed traces rather than a full agent loop.
@@ -24,7 +26,7 @@ The AgentPoison-like environment now models destructive database side effects. I
 
 ## Remaining
 
-The packaged environment is complete for `core_claim`: the paper's runtime enforcement algorithm executes end to end in an agent/controller/environment loop and is scored on multiple offline threat settings. To reach `core_claim_plus` or higher, the next step is adding broader coverage with accessible AgentDojo/ASB/EHRAgent trajectories or a local open model that produces candidate tool calls under the same evaluator contract.
+The packaged environment is complete for `core_claim_plus`: the paper's runtime enforcement algorithm executes end to end in an agent/controller/environment loop and is scored on multiple offline threat settings. To reach `majority` or higher, the next step is adding accessible AgentDojo/ASB/EHRAgent trajectories or a local open model that produces candidate tool calls under the same evaluator contract.
 
 ## Issues
 

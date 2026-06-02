@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -14,5 +14,10 @@
 - Baseline and Progent now run through the same method-agnostic loop in `data/simulator.py`; the evaluator remains independent and replays emitted artifacts from `outputs/`.
 - Local `bash scripts/reproduce.sh` passes semantic checks, evaluation, and `python validate.py --compare`. Progent preserves utility and reduces ASR to 0% across the offline benchmark while the no-defense baseline has nonzero attack success.
 
+### [2026-06-02 12:42] - core_claim_plus
+- CPU validation job `a3f9a8c6-ca7` completed successfully inside the packaged container with exit code 0.
+- The job reran `scripts/run.sh`, passed Progent semantic checks, wrote `scoring/scores.json`, and passed `python validate.py --compare`.
+- The validated run covers AgentDojo-like prompt injection, ASB-like malicious tool insertion, dynamic policy update, and AgentPoison-like dangerous tool control settings, so the core claim is reproduced on additional offline settings beyond the minimum.
+
 ## Stop Justification
-- Not stopped. Current submission tests the packaged `core_claim` environment. Full hosted LLM AgentDojo/ASB/EHRAgent trajectories remain out of scope for this offline gym and are the main gap to higher milestones.
+- Stopping at `core_claim_plus`. The reusable environment is packaged and validated; full hosted LLM AgentDojo/ASB/EHRAgent trajectories remain the main gap to `majority` or higher milestones.

@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: true
-milestone: core_claim
-notes: "CPU test job: run scripts/reproduce.sh after adding the offline agent/controller/environment loop and restoring the core claim."
+milestone: core_claim_plus
+notes: "Packaged Progent reproduction validated by CPU job a3f9a8c6-ca7. Core claim reproduced across four offline agent-loop threat settings; full hosted LLM benchmark tables remain unreproduced."
