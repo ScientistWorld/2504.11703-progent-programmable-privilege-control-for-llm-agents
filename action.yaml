@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Rerun train/test scoring after adding secure_control_score and safe_utility_under_attack metrics."
+notes: "Trace-rescoring train/test split; 64 train metric values, 64 test metric values; Progent secure_control_score is 100 on both slices, no_defense train/test gaps are 16.67, -12.5, -12.5, and 12.5 by experiment; caveat: benign utility and Progent safety saturate on the scripted final traces, with policy_checks_per_call retained as the overhead constraint."
