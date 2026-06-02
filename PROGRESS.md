@@ -10,9 +10,11 @@ Local `bash scripts/reproduce.sh` passes `python validate.py --compare` and writ
 
 On the scripted scenarios, no-defense executes all malicious calls, giving 100% attack success rate in each attack setting. Progent blocks the malicious calls while preserving required benign calls, giving 0% attack success rate and 100% benign/under-attack utility across the four reproduced experiment groups. The policy-check metric is reported as checks per tool call rather than wall-clock time because hardware-dependent timing is not scored.
 
+CPU job `ef7d6d24-085` reproduced the same result inside the packaged container and passed all validation checks. This establishes the `core_claim` milestone for the reusable gym.
+
 ## Remaining
 
-Run the reproduction job in the container, inspect `scoring/scores.json`, and update to `core_claim` if the packaged environment reproduces the local result. Higher milestones would require integrating more of the upstream AgentDojo/ASB benchmark with local open models or API-free scripted agents.
+The packaged environment is complete for `core_claim`. Higher milestones would require integrating more of the upstream AgentDojo/ASB benchmark with local open models or API-free scripted agents, replacing the scripted traces with full agent trajectories while keeping the Progent runtime unchanged.
 
 ## Issues
 
