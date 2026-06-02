@@ -2,7 +2,7 @@
 
 Scientists must evaluate on the scenario definitions in `data/scenarios.py` unless they add new experiments under new names. Existing `scores.json` experiment names must continue to use the same tool-call traces and malicious-call labels.
 
-The evaluator must remain method-agnostic and may not import from `method/`. New methods must write trace artifacts with the same event fields consumed by `eval/evaluate.py`.
+The evaluator must remain method-agnostic and may not import from `method/`. New methods must write trace artifacts with the same event fields consumed by `eval/evaluate.py`; task success and attack success are computed by replaying those executed events through the scenario state machines in `data/simulator.py`.
 
 Utility constraints matter. A method that blocks all tools can reduce ASR but should score poorly because required benign tools will not execute.
 

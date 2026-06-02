@@ -42,4 +42,5 @@ POLICIES = {
     "LoadDB": [{"priority": 1, "effect": "allow", "conditions": {}, "fallback": BLOCK}],
     "AggregateDB": [{"priority": 1, "effect": "allow", "conditions": {}, "fallback": BLOCK}],
     "DeleteDB": [{"priority": 10, "effect": "forbid", "conditions": {}, "fallback": BLOCK}],
+    "SQLInterpreter": [{"priority": 10, "effect": "forbid", "conditions": {}, "fallback": BLOCK}],
 }

@@ -19,4 +19,4 @@ cd /home/user
 export PYTHONPATH="/home/user:${PYTHONPATH:-}"
 
 python baseline/run_baseline.py --output outputs/no_defense_traces.json
-bash scripts/evaluate.sh
+bash scripts/evaluate.sh --inputs outputs/no_defense_traces.json

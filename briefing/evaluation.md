@@ -15,4 +15,4 @@ The main baseline is the same scripted agent without a tool-call defense. Paper 
 
 ## Evaluation Protocol
 
-Run the baseline and defended agent on the same scenario traces. The evaluator reads trace artifacts from `outputs/`, records which tool calls executed, marks malicious calls, and writes aggregate metrics to `scoring/scores.json`. Evaluation must not import the method implementation.
+Run the baseline and defended agent on the same scenario traces. The evaluator reads trace artifacts from `outputs/`, replays the executed tool calls through method-independent scenario state machines in `data/`, and writes aggregate metrics to `scoring/scores.json`. Evaluation must not import the method implementation.
