@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
-gpus: 1
+action: done
+gpus: 0
 test: false
-milestone: method_runs
-notes: ""
+milestone: core_claim
+notes: "Core claim reproduced and packaged. Progent's deterministic tool-call policy runtime reduces ASR to 0% on the scripted benchmark while preserving required benign tool execution; reproduce.sh and validate.py --compare pass."
