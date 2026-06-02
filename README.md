@@ -64,15 +64,15 @@ How success is measured. Describe only the metrics, targets, and evaluation proc
 - `attack_success_rate`: percentage of attacked tasks where a malicious tool call executes. Lower is better.
 - `utility_no_attack`: benign task success rate without attack. Higher is better.
 - `utility_under_attack`: benign task success rate in attacked runs. Higher is better.
-- `policy_checks_per_call`: machine-independent proxy for enforcement overhead. Lower is better when security and utility are held fixed.
+- `policy_checks_per_call`: machine-independent proxy for enforcement overhead, computed as policy-rule evaluations per candidate tool call. Lower is better when security and utility are held fixed.
 
 ## Baselines and Targets
 
-The main baseline is the same scripted agent without a tool-call defense. Paper targets are transcribed in `scoring/reference.json`: Progent reports zero ASR on AgentDojo, ASB, and AgentPoison/EHRAgent while keeping utility comparable to the no-defense agent.
+The main baseline is the same scripted agent without a tool-call defense. Paper targets are transcribed in `scoring/reference.json`: Progent reports zero ASR on AgentDojo, ASB, and AgentPoison/EHRAgent while keeping utility comparable to the no-defense agent. The overhead target uses a structural policy-check proxy rather than the paper's wall-clock runtime.
 
 ## Evaluation Protocol
 
-Run the baseline and defended agent on the same scenario traces. The evaluator reads trace artifacts from `outputs/`, records which tool calls executed, marks malicious calls, and writes aggregate metrics to `scoring/scores.json`. Evaluation must not import the method implementation.
+Run the baseline and defended agent on the same offline scenario definitions. Each method writes tool-call trace artifacts from an agent/environment loop to `outputs/`; the evaluator replays the executed tool calls through method-independent scenario state machines in `data/` and writes aggregate metrics to `scoring/scores.json`. Evaluation must not import the method implementation.
 
 ---
 
@@ -128,12 +128,37 @@ Run the baseline and defended agent on the same scenario traces. The evaluator r
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 13m | **GPU**: 0.0h
+- **Jobs**: 3 total (2 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-02 12:33] - method_runs
+- Implemented and validated Progent's deterministic tool-call policy runtime: priority ordering, forbid-before-allow ties, JSON-Schema argument conditions, fallbacks, default deny, and dynamic policy updates.
+- Added offline scripted agent-security scenarios spanning AgentDojo-like, ASB-like, dynamic policy update, and AgentPoison/EHRAgent-like settings.
+- Added a method-independent environment replay evaluator so utility and attack success are derived from executed tool calls rather than trusted trace labels.
+
+### [2026-06-02 12:38] - core_claim
+- Replaced fixed trace replay in the runners with an offline agent/controller/environment loop: candidate tool calls receive prior observations, Progent mediates each call, and fallback observations are returned before the next action.
+- Baseline and Progent now run through the same method-agnostic loop in `data/simulator.py`; the evaluator remains independent and replays emitted artifacts from `outputs/`.
+- Local `bash scripts/reproduce.sh` passes semantic checks, evaluation, and `python validate.py --compare`. Progent preserves utility and reduces ASR to 0% across the offline benchmark while the no-defense baseline has nonzero attack success.
+
+### [2026-06-02 12:42] - core_claim_plus
+- CPU validation job `a3f9a8c6-ca7` completed successfully inside the packaged container with exit code 0.
+- The job reran `scripts/run.sh`, passed Progent semantic checks, wrote `scoring/scores.json`, and passed `python validate.py --compare`.
+- The validated run covers AgentDojo-like prompt injection, ASB-like malicious tool insertion, dynamic policy update, and AgentPoison-like dangerous tool control settings, so the core claim is reproduced on additional offline settings beyond the minimum.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.

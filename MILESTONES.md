@@ -20,4 +20,4 @@
 - The validated run covers AgentDojo-like prompt injection, ASB-like malicious tool insertion, dynamic policy update, and AgentPoison-like dangerous tool control settings, so the core claim is reproduced on additional offline settings beyond the minimum.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`. The reusable environment is packaged and validated; full hosted LLM AgentDojo/ASB/EHRAgent trajectories remain the main gap to `majority` or higher milestones.
+- Completed at milestone `core_claim_plus`.
