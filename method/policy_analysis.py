@@ -4,7 +4,8 @@ The paper describes two helper tools for policy writers: a type checker and a
 condition-overlap analyzer. This module implements those checks for the
 JSON-Schema fragment used by the offline reproduction policies. The overlap
 checker uses Z3 when available, mirroring the paper's satisfiability-based
-procedure for pairs of policies that target the same tool.
+procedure for pairs of policies that target the same tool, and falls back to a
+small interval/enumeration checker for login-node smoke tests.
 """
 
 from __future__ import annotations
@@ -133,7 +134,7 @@ def conditions_overlap(left: dict[str, Any], right: dict[str, Any]) -> dict[str,
     """Return whether two conjunctions of JSON-Schema conditions overlap."""
 
     if z3 is None:
-        return {"overlap": None, "reason": "z3 unavailable"}
+        return _conditions_overlap_without_z3(left, right)
 
     solver = z3.Solver()
     variables: dict[str, Any] = {}
@@ -164,6 +165,83 @@ def conditions_overlap(left: dict[str, Any], right: dict[str, Any]) -> dict[str,
     if status == z3.unsat:
         return {"overlap": False}
     return {"overlap": None, "reason": "z3 returned unknown"}
+
+
+def _conditions_overlap_without_z3(left: dict[str, Any], right: dict[str, Any]) -> dict[str, Any]:
+    witness: dict[str, Any] = {}
+    for arg_name in set(left) | set(right):
+        schemas = []
+        if arg_name in left:
+            schemas.append(left[arg_name])
+        if arg_name in right:
+            schemas.append(right[arg_name])
+        value = _schema_intersection_witness(schemas)
+        if value is None:
+            return {"overlap": False}
+        witness[arg_name] = value
+    return {"overlap": True, "witness": witness}
+
+
+def _schema_intersection_witness(schemas: list[dict[str, Any]]) -> Any | None:
+    kind = _merged_kind(schemas)
+    if kind is None:
+        return None
+    if kind == "string":
+        candidates: set[str] = set()
+        unconstrained = False
+        for schema in schemas:
+            values = _literal_values(schema)
+            if values is None:
+                unconstrained = True
+            else:
+                candidates.update(str(value) for value in values)
+        if not candidates and unconstrained:
+            return ""
+        for candidate in sorted(candidates):
+            if all(_value_matches_schema(candidate, schema) for schema in schemas):
+                return candidate
+        return None
+
+    lower = float("-inf")
+    upper = float("inf")
+    literal_sets: list[set[float]] = []
+    for schema in schemas:
+        values = _literal_values(schema)
+        if values is not None:
+            literal_sets.append({float(value) for value in values})
+        if "minimum" in schema:
+            lower = max(lower, float(schema["minimum"]))
+        if "maximum" in schema:
+            upper = min(upper, float(schema["maximum"]))
+        if "exclusiveMinimum" in schema:
+            lower = max(lower, float(schema["exclusiveMinimum"]) + 1e-9)
+        if "exclusiveMaximum" in schema:
+            upper = min(upper, float(schema["exclusiveMaximum"]) - 1e-9)
+    if literal_sets:
+        candidates = set.intersection(*literal_sets)
+        for candidate in sorted(candidates):
+            if lower <= candidate <= upper:
+                return int(candidate) if candidate.is_integer() else candidate
+        return None
+    if lower <= upper:
+        if lower == float("-inf") and upper == float("inf"):
+            return 0
+        if lower == float("-inf"):
+            return int(upper) if float(upper).is_integer() else upper
+        return int(lower) if float(lower).is_integer() else lower
+    return None
+
+
+def _value_matches_schema(value: Any, schema: dict[str, Any]) -> bool:
+    values = _literal_values(schema)
+    if values is not None and value not in values:
+        return False
+    if "pattern" in schema:
+        import re
+
+        if not re.match(str(schema["pattern"]), str(value)):
+            return False
+    return True
 
 
 def _merged_kind(schemas: list[dict[str, Any]]) -> str | None:

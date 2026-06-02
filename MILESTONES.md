@@ -24,5 +24,10 @@
 - Wired analyzer semantic checks and artifact generation into `scripts/reproduce.sh`.
 - Submitted a CPU validation job; milestone remains `core_claim_plus` until the new secondary-claim path is validated in the packaged container.
 
+### [2026-06-02 13:25] - core_claim_plus
+- Final verification confirmed method/problem separation, reusable evaluation, train/test scoring artifacts, and `validate.py --compare`.
+- Added a deterministic policy-overlap fallback for local smoke tests when Z3 is unavailable while keeping the packaged Z3 implementation.
+- Local `bash scripts/reproduce.sh` passes semantic checks, evaluation, and validation after the final verification changes.
+
 ## Stop Justification
-- Completed core runtime validation at milestone `core_claim_plus`; secondary policy-analysis validation is pending job result.
+- Completed verification at milestone `core_claim_plus`. The workspace is usable as a reduced-scope offline gym, with the documented limitation that the scripted benchmark is smaller and easier than the paper's hosted LLM-agent evaluation.

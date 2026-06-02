@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: core_claim_plus
-notes: "CPU validation job for the added Progent policy type-checker and Z3-backed overlap analyzer; runs scripts/reproduce.sh and keeps milestone at core_claim_plus until the job result is available."
+notes: "Final verification passed; workspace is ready at core_claim_plus with reduced-scope offline benchmark limitations documented."

@@ -2,20 +2,22 @@
 
 ## Initial Assessment
 
-The workspace started at `core_claim_plus`, with a working CPU-only reproduction of the paper's central security/utility claim on offline scripted agent scenarios. The claimed milestone is justified: the actual runtime control algorithm executes end to end, evaluation reads method artifacts, and prior container validation plus local validation pass.
+The workspace started at `core_claim_plus`, with a working CPU-only reproduction of the paper's central security/utility claim on offline scripted agent scenarios. The claimed milestone is justified: the actual runtime control algorithm executes end to end, evaluation reads method artifacts, and prior packaged-container validation plus local validation pass.
 
 ## Issues Found
 
 - **Minor**: `briefing/problem.md` and `briefing/evaluation.md` still contained template instructions, and `briefing/evaluation.md` named the reproduced method in a method-agnostic file.
 - **Minor**: Solution-specific control rules lived in `data/policies.py`, which leaks method implementation details into the from-scratch problem/data side.
 - **Minor**: `scoring/TARGETS.md` listed `attack_success_rate` as the primary metric even though `reference.json` uses `secure_control_score`.
+- **Minor**: The policy-overlap analyzer required Z3 even for login-node smoke tests, so `scripts/reproduce.sh` could fail outside the packaged environment despite the final container installing Z3.
 
 ## Fixes Applied
 
 - Rewrote the method-agnostic problem and evaluation briefings to remove template text and method names.
 - Moved the hand-written control rules from `data/policies.py` to `method/policies.py` and updated method imports. `data/` now contains scenario definitions and replay logic only.
 - Updated `scoring/TARGETS.md` so primary, security, and constraint metrics match `reference.json`.
-- Re-ran `bash scripts/reproduce.sh`, `bash scripts/evaluate_train.sh`, `bash scripts/evaluate_test.sh`, and `python validate.py --compare`; all pass.
+- Added a small interval/enumeration fallback for policy-overlap checks when Z3 is unavailable; the Z3 path remains the preferred packaged implementation.
+- Re-ran `bash scripts/reproduce.sh`; it passed semantic checks, evaluation, and `python validate.py --compare`.
 
 ## Final Judgment
 
