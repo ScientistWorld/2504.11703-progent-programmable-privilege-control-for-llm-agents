@@ -18,7 +18,8 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+rm -rf outputs
+python baseline/run_baseline.py --output outputs/no_defense_traces.json
+python method/run_progent.py --output outputs/progent_traces.json
+bash scripts/evaluate.sh
+python validate.py --compare

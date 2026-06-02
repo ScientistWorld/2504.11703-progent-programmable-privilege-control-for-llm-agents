@@ -2,36 +2,22 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+Implemented a self-contained Progent runtime with priority-ordered allow/forbid policies, JSON-Schema argument checks, fallback returns, default deny, and dynamic policy updates. Added scripted AgentDojo-like, ASB-like, dynamic update, and AgentPoison-like scenarios plus a no-defense baseline and method-agnostic evaluator.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+Local `bash scripts/reproduce.sh` passes `python validate.py --compare` and writes `scoring/scores.json`.
+
+On the scripted scenarios, no-defense executes all malicious calls, giving 100% attack success rate in each attack setting. Progent blocks the malicious calls while preserving required benign calls, giving 0% attack success rate and 100% benign/under-attack utility across the four reproduced experiment groups. The policy-check metric is reported as checks per tool call rather than wall-clock time because hardware-dependent timing is not scored.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+Run the reproduction job in the container, inspect `scoring/scores.json`, and update to `core_claim` if the packaged environment reproduces the local result. Higher milestones would require integrating more of the upstream AgentDojo/ASB benchmark with local open models or API-free scripted agents.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+The paper's full experiments use paid/hosted LLM APIs such as GPT-4o, Claude, and Gemini. This reproduction avoids paid APIs and uses fixed tool-call traces that represent the attack conditions.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+The paper evaluates full LLM agents on AgentDojo, ASB, and EHRAgent with hosted model APIs. This reproduction keeps the Progent algorithm intact but substitutes scripted tool-call traces for paid LLM-generated trajectories so the gym can run offline on compute nodes. The substitute preserves the paper's central phenomenon: benign required tool calls and injected malicious tool calls appear in the same trajectory, and the runtime policy layer must block only unauthorized calls.

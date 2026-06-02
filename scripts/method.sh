@@ -10,5 +10,5 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+python method/run_progent.py --output outputs/progent_traces.json
+bash scripts/evaluate.sh

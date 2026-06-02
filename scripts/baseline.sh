@@ -17,4 +17,5 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+python baseline/run_baseline.py --output outputs/no_defense_traces.json
+bash scripts/evaluate.sh

@@ -1,21 +1,18 @@
 # Reproduction Milestones
 
-**Current: none**
-
-<!-- Milestone levels (update "Current" above as you progress):
-  none             — just started, no meaningful progress yet
-  method_runs      — the paper's method executes end-to-end without errors
-  core_claim       — minimum experiment supports the paper's central claim
-  core_claim_plus  — core claim reproduced on additional settings
-  secondary_claims — secondary results or contributions reproduced
-  majority         — more than half of reported results reproduced
-  near_complete    — most results reproduced, only minor gaps remain
-  full             — all reported results reproduced
--->
+**Current: method_runs**
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-02 12:08] - none
+- Read the paper and identified Progent's core runtime algorithm: policy selection by tool, priority ordering, allow/forbid effects, JSON-Schema argument checks, fallbacks, default deny, and dynamic updates.
+- Found the public artifact repository at `https://github.com/sunblaze-ucb/progent`.
+- Implemented the local reproduction scaffold.
+
+### [2026-06-02 12:16] - method_runs
+- `bash scripts/reproduce.sh` runs the no-defense baseline, the Progent policy runtime, and the method-agnostic evaluator end to end.
+- `python validate.py --compare` passes structural checks, including eval/method separation and fresh-clone import tracking.
+- The scheduled CPU job will verify the same pipeline inside the packaged compute environment before claiming `core_claim`.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped.

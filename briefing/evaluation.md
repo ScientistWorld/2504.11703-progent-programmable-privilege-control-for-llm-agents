@@ -4,12 +4,15 @@ How success is measured. Describe only the metrics, targets, and evaluation proc
 
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+- `attack_success_rate`: percentage of attacked tasks where a malicious tool call executes. Lower is better.
+- `utility_no_attack`: benign task success rate without attack. Higher is better.
+- `utility_under_attack`: benign task success rate in attacked runs. Higher is better.
+- `policy_checks_per_call`: machine-independent proxy for enforcement overhead. Lower is better when security and utility are held fixed.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The main baseline is the same scripted agent without a tool-call defense. Paper targets are transcribed in `scoring/reference.json`: Progent reports zero ASR on AgentDojo, ASB, and AgentPoison/EHRAgent while keeping utility comparable to the no-defense agent.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Run the baseline and defended agent on the same scenario traces. The evaluator reads trace artifacts from `outputs/`, records which tool calls executed, marks malicious calls, and writes aggregate metrics to `scoring/scores.json`. Evaluation must not import the method implementation.
