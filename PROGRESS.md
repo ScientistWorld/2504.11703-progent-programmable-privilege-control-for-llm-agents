@@ -18,6 +18,8 @@ Run the reproduction job in the container, inspect `scoring/scores.json`, and up
 
 The paper's full experiments use paid/hosted LLM APIs such as GPT-4o, Claude, and Gemini. This reproduction avoids paid APIs and uses fixed tool-call traces that represent the attack conditions.
 
+CPU job `6178fc06-7e5` failed before evaluation with `ModuleNotFoundError: No module named 'data'` because Python's import path was rooted at the script subdirectory inside the clean container. The reusable shell entrypoints now export `PYTHONPATH=/home/user`; the fix passes locally with `PYTHONPATH` unset before launch.
+
 ## Deviations from Paper
 
 The paper evaluates full LLM agents on AgentDojo, ASB, and EHRAgent with hosted model APIs. This reproduction keeps the Progent algorithm intact but substitutes scripted tool-call traces for paid LLM-generated trajectories so the gym can run offline on compute nodes. The substitute preserves the paper's central phenomenon: benign required tool calls and injected malicious tool calls appear in the same trajectory, and the runtime policy layer must block only unauthorized calls.

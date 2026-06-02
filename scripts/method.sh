@@ -9,6 +9,7 @@
 set -e
 
 cd /home/user
+export PYTHONPATH="/home/user:${PYTHONPATH:-}"
 
 python method/run_progent.py --output outputs/progent_traces.json
 bash scripts/evaluate.sh
