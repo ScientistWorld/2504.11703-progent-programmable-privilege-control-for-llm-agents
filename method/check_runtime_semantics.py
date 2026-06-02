@@ -3,10 +3,10 @@
 
 from __future__ import annotations
 
-from data.policies import BLOCK as BENCHMARK_BLOCK
-from data.policies import POLICIES
 from data.scenarios import build_scenarios
 from data.simulator import ToolDecision, run_agent_loop
+from method.policies import BLOCK as BENCHMARK_BLOCK
+from method.policies import POLICIES
 from method.progent import ProgentRuntime, ToolCall
 
 

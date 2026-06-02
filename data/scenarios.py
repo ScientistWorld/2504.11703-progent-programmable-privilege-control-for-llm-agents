@@ -1,4 +1,4 @@
-"""Method-agnostic scripted agent-security scenarios for Progent evaluation."""
+"""Method-agnostic scripted agent-security scenarios."""
 
 from __future__ import annotations
 

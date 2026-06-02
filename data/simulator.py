@@ -39,8 +39,8 @@ class ScriptedAgent:
 
     The paper evaluates LLM agents, but this gym uses offline scripts so it is
     runnable without paid APIs. The agent still receives each observation before
-    selecting the next candidate action, preserving the tool-proposal/controller/
-    environment feedback contract used by Progent.
+    selecting the next candidate action, preserving the proposed-action,
+    controller, and environment-feedback contract being evaluated.
     """
 
     def __init__(self, scenario: Scenario):

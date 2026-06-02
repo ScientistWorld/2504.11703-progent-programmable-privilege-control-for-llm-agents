@@ -7,9 +7,9 @@ import argparse
 import json
 from pathlib import Path
 
-from data.policies import BLOCK, POLICIES
 from data.scenarios import build_scenarios
 from data.simulator import ToolDecision, run_agent_loop
+from method.policies import BLOCK, POLICIES
 from method.progent import ProgentRuntime, ToolCall
 
 

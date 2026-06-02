@@ -1,4 +1,4 @@
-"""Hand-written Progent policies for the scripted scenarios."""
+"""Hand-written tool-call control rules for the reproduced method."""
 
 BLOCK = {
     "type": "return",
