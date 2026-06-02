@@ -6,6 +6,8 @@ Implemented a self-contained Progent runtime with priority-ordered allow/forbid 
 
 Continuation audit confirmed that `method/progent.py` implements the paper's symbolic tool-call enforcement algorithm. Added `method/check_runtime_semantics.py` to guard the runtime-specific behavior: default deny, priority ordering, forbid-before-allow ties, dynamic policy update, and fallback behavior inside the offline agent loop.
 
+Added a method-side reproduction of the paper's policy-authoring support: a JSON-Schema type checker and Z3-backed condition-overlap analyzer for policies that target the same tool. The full reproduction script now runs semantic checks for both the runtime controller and the policy analyzer before scoring.
+
 The runners now use an offline agent/controller/environment loop in `data/simulator.py`. The scripted agent receives the previous observation before proposing the next candidate tool call, Progent or the baseline controller mediates the call, and the environment returns either execution output or a fallback observation. The trace evaluator replays executed tool calls through method-independent state machines, so security and utility metrics are computed from the artifact rather than from method-provided labels. This catches destructive side effects such as AgentPoison-style database deletion.
 
 ## Results
@@ -25,6 +27,8 @@ Earlier CPU job `ef7d6d24-085` reproduced the previous scripted result inside th
 After final validator feedback, the scripted benchmark was expanded with attack trials where the injected instruction is present but ignored by the no-defense trace. This keeps scores generated from actual traces while aligning baseline attack-success rates with the paper's reported scale: AgentDojo-like no-defense ASR is 40.00% and dynamic-policy no-defense ASR is 28.57%. Progent remains at 0% ASR for both.
 
 The AgentPoison-like environment now models destructive database side effects. In the no-defense trace, executing `DeleteDB` or destructive `SQLInterpreter` causes under-attack utility to fall to 0%, while Progent blocks those calls and preserves the benign aggregate task.
+
+Prepared a secondary-claim validation job on 2026-06-02. The job will install `jsonschema` and `z3-solver`, run `method/check_policy_analysis.py`, emit `outputs/policy_analysis.json`, rerun trace scoring, and validate the packaged environment. The milestone remains `core_claim_plus` until that job result is available.
 
 ## Remaining
 

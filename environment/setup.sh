@@ -16,4 +16,4 @@
 
 set -e
 
-uv pip install --system jsonschema
+uv pip install --system jsonschema z3-solver

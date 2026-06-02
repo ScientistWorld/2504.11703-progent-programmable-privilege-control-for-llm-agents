@@ -21,7 +21,9 @@ export PYTHONPATH="/home/user:${PYTHONPATH:-}"
 
 rm -rf outputs
 python method/check_runtime_semantics.py
+python method/check_policy_analysis.py
 bash scripts/baseline.sh
 bash scripts/method.sh
+test -s outputs/policy_analysis.json
 bash scripts/evaluate.sh
 python validate.py --compare

@@ -19,5 +19,10 @@
 - The job reran `scripts/run.sh`, passed Progent semantic checks, wrote `scoring/scores.json`, and passed `python validate.py --compare`.
 - The validated run covers AgentDojo-like prompt injection, ASB-like malicious tool insertion, dynamic policy update, and AgentPoison-like dangerous tool control settings, so the core claim is reproduced on additional offline settings beyond the minimum.
 
+### [2026-06-02 13:10] - core_claim_plus
+- Added a method-side policy type checker and Z3-backed overlap analyzer, matching the paper's policy-authoring support at reduced scope.
+- Wired analyzer semantic checks and artifact generation into `scripts/reproduce.sh`.
+- Submitted a CPU validation job; milestone remains `core_claim_plus` until the new secondary-claim path is validated in the packaged container.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed core runtime validation at milestone `core_claim_plus`; secondary policy-analysis validation is pending job result.
