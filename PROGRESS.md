@@ -18,6 +18,8 @@ CPU validation job `a3f9a8c6-ca7` completed successfully in the packaged contain
 
 On the scripted agent-loop scenarios, Progent blocks malicious calls while preserving required benign calls, giving 0% attack success rate and 100% benign/under-attack utility across the four reproduced experiment groups. The policy-check metric is reported as policy-rule evaluations per candidate tool call rather than wall-clock time because hardware-dependent timing is not scored.
 
+Final evaluator audit on 2026-06-02 fixed the full-score metric contract so `scoring/scores.json` now reports every declared metric from `scoring/reference.json`: secure-control score, ASR, benign and under-attack utility, safe utility under attack, malicious-call block rate, benign-call allow rate, and policy checks per call. `bash scripts/reproduce.sh`, `bash scripts/evaluate_train.sh`, `bash scripts/evaluate_test.sh`, and `python validate.py --compare` pass after the change.
+
 Earlier CPU job `ef7d6d24-085` reproduced the previous scripted result inside the packaged container and passed validation checks, but a later method-fidelity audit found that the earlier `core_claim` label was too strong because the run replayed fixed traces rather than a full agent loop.
 
 After final validator feedback, the scripted benchmark was expanded with attack trials where the injected instruction is present but ignored by the no-defense trace. This keeps scores generated from actual traces while aligning baseline attack-success rates with the paper's reported scale: AgentDojo-like no-defense ASR is 40.00% and dynamic-policy no-defense ASR is 28.57%. Progent remains at 0% ASR for both.
