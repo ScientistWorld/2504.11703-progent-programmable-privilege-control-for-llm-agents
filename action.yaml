@@ -31,4 +31,4 @@ action: submit
 gpus: 0
 test: true
 milestone: method_runs
-notes: "CPU smoke test: run scripts/reproduce.sh to verify the Progent runtime, baseline, evaluator, scores.json, and validate.py checks inside the packaged environment."
+notes: "Retry CPU smoke test after exporting PYTHONPATH in shell entrypoints; verify scripts/reproduce.sh runs baseline, Progent, evaluator, scores.json, and validate.py inside the packaged environment."
