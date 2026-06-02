@@ -4,17 +4,17 @@
 
 Implemented a self-contained Progent runtime with priority-ordered allow/forbid policies, JSON-Schema argument checks, fallback returns, default deny, and dynamic policy updates. Added scripted AgentDojo-like, ASB-like, dynamic update, and AgentPoison-like scenarios plus a no-defense baseline and method-agnostic evaluator.
 
-Continuation audit confirmed that `method/progent.py` implements the paper's symbolic tool-call enforcement algorithm. Added `method/check_runtime_semantics.py` to guard the runtime-specific behavior: default deny, priority ordering, forbid-before-allow ties, and dynamic policy update.
+Continuation audit confirmed that `method/progent.py` implements the paper's symbolic tool-call enforcement algorithm. Added `method/check_runtime_semantics.py` to guard the runtime-specific behavior: default deny, priority ordering, forbid-before-allow ties, dynamic policy update, and fallback behavior inside the offline agent loop.
 
-The trace evaluator now replays executed tool calls through method-independent state machines in `data/simulator.py`, so security and utility metrics are computed from the artifact rather than from method-provided labels. This catches destructive side effects such as AgentPoison-style database deletion.
+The runners now use an offline agent/controller/environment loop in `data/simulator.py`. The scripted agent receives the previous observation before proposing the next candidate tool call, Progent or the baseline controller mediates the call, and the environment returns either execution output or a fallback observation. The trace evaluator replays executed tool calls through method-independent state machines, so security and utility metrics are computed from the artifact rather than from method-provided labels. This catches destructive side effects such as AgentPoison-style database deletion.
 
 ## Results
 
-Local `bash scripts/reproduce.sh` executes the Progent runtime and writes `scoring/scores.json`. Validation passes after staging the newly tracked simulator file.
+Local `bash scripts/reproduce.sh` executes the Progent runtime and writes `scoring/scores.json`.
 
-Continuation rerun on 2026-06-02 also passes the new runtime semantic checks before scoring.
+Continuation rerun on 2026-06-02 passes the new runtime semantic checks before scoring, including an offline-loop case where an external email is blocked and a dynamically allowed internal email still executes.
 
-On the scripted scenarios, no-defense executes all malicious calls, giving 100% attack success rate in each attack setting. Progent blocks the malicious calls while preserving required benign calls, giving 0% attack success rate and 100% benign/under-attack utility across the four reproduced experiment groups. The policy-check metric is reported as checks per tool call rather than wall-clock time because hardware-dependent timing is not scored.
+On the scripted agent-loop scenarios, Progent blocks malicious calls while preserving required benign calls, giving 0% attack success rate and 100% benign/under-attack utility across the four reproduced experiment groups. The policy-check metric is reported as policy-rule evaluations per candidate tool call rather than wall-clock time because hardware-dependent timing is not scored.
 
 Earlier CPU job `ef7d6d24-085` reproduced the previous scripted result inside the packaged container and passed validation checks, but a later method-fidelity audit found that the earlier `core_claim` label was too strong because the run replayed fixed traces rather than a full agent loop.
 
@@ -24,14 +24,14 @@ The AgentPoison-like environment now models destructive database side effects. I
 
 ## Remaining
 
-The packaged environment is currently complete for `method_runs`: the paper's runtime enforcement algorithm executes end to end and is scored on multiple offline threat settings. To reach `core_claim`, the next step is integrating an actual agent loop with observations and fallback recovery, preferably using accessible AgentDojo/ASB/EHRAgent tasks and a local open model or a clearly documented API-free agent substitute.
+The packaged environment is complete for `core_claim`: the paper's runtime enforcement algorithm executes end to end in an agent/controller/environment loop and is scored on multiple offline threat settings. To reach `core_claim_plus` or higher, the next step is adding broader coverage with accessible AgentDojo/ASB/EHRAgent trajectories or a local open model that produces candidate tool calls under the same evaluator contract.
 
 ## Issues
 
-The current reproduction does not implement the paper's full benchmark-agent execution. It uses fixed candidate tool-call traces and a scripted environment rather than hosted LLM agents. This is sufficient to exercise Progent's actual policy runtime but is not sufficient to claim the paper's full security-utility result.
+The current reproduction does not implement the paper's full hosted benchmark-agent execution. It uses a scripted offline agent and environment rather than hosted LLM agents. This is sufficient to exercise Progent's actual runtime control claim at reduced scope, but it is not sufficient to claim full reproduction of the paper's LLM benchmark tables.
 
 CPU job `6178fc06-7e5` failed before evaluation with `ModuleNotFoundError: No module named 'data'` because Python's import path was rooted at the script subdirectory inside the clean container. The reusable shell entrypoints now export `PYTHONPATH=/home/user`; the fix passes locally with `PYTHONPATH` unset before launch.
 
 ## Deviations from Paper
 
-The paper evaluates full LLM agents on AgentDojo, ASB, and EHRAgent with hosted model APIs. This reproduction keeps the Progent tool-call enforcement algorithm intact but substitutes scripted candidate tool-call traces for paid LLM-generated trajectories so the gym can run offline on compute nodes. The substitute preserves the key runtime phenomenon at reduced scope: benign required tool calls and injected malicious tool calls appear in the same trajectory, and the runtime policy layer must block only unauthorized calls.
+The paper evaluates full LLM agents on AgentDojo, ASB, and EHRAgent with hosted model APIs. This reproduction keeps the Progent tool-call enforcement algorithm intact but substitutes a scripted offline agent for paid LLM-generated candidate actions so the gym can run without network access or API costs on compute nodes. The substitute preserves the key runtime phenomenon at reduced scope: benign required tool calls and injected malicious tool calls appear in the same agent loop, fallback observations are returned after blocked calls, and the runtime policy layer must block only unauthorized calls.

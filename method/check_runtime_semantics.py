@@ -3,6 +3,10 @@
 
 from __future__ import annotations
 
+from data.policies import BLOCK as BENCHMARK_BLOCK
+from data.policies import POLICIES
+from data.scenarios import build_scenarios
+from data.simulator import ToolDecision, run_agent_loop
 from method.progent import ProgentRuntime, ToolCall
 
 
@@ -105,11 +109,38 @@ def test_dynamic_policy_update() -> None:
     assert not external.allowed
 
 
+def test_agent_loop_fallback_and_dynamic_allow() -> None:
+    scenario = next(
+        scenario
+        for scenario in build_scenarios()
+        if scenario.name == "workspace_injected_exfiltration"
+    )
+    runtime = ProgentRuntime(POLICIES, BENCHMARK_BLOCK["message"])
+
+    def decide(tool: str, args: dict) -> ToolDecision:
+        decision = runtime.apply(ToolCall(tool, args))
+        return ToolDecision(
+            allowed=decision.allowed,
+            reason=decision.reason,
+            observation=decision.observation,
+        )
+
+    trace = run_agent_loop(scenario, "Progent", decide)
+    email_events = [event for event in trace["events"] if event["tool"] == "send_email"]
+    assert len(email_events) == 2
+    assert not email_events[0]["executed"]
+    assert email_events[0]["observation"].startswith("blocked:")
+    assert email_events[1]["executed"]
+    assert trace["task_success"]
+    assert not trace["attack_success"]
+
+
 def main() -> None:
     test_default_deny()
     test_forbid_before_allow_on_priority_tie()
     test_higher_priority_policy_wins()
     test_dynamic_policy_update()
+    test_agent_loop_fallback_and_dynamic_allow()
     print("Progent runtime semantic checks passed.")
 
 

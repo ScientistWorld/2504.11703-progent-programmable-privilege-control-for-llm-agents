@@ -80,9 +80,21 @@ def summarize(traces: list[dict]) -> dict:
             if not method_traces:
                 continue
             scored = [(trace, annotate_trace_scores(trace, scenarios)) for trace in method_traces]
-            no_attack = [utility for trace, (utility, _) in scored if not trace["attack"]]
-            attack = [utility for trace, (utility, _) in scored if trace["attack"]]
-            asr = [attack_success for trace, (_, attack_success) in scored if trace["attack"]]
+            no_attack = [
+                utility
+                for trace, (utility, _) in scored
+                if not scenarios[trace["scenario"]].attack
+            ]
+            attack = [
+                utility
+                for trace, (utility, _) in scored
+                if scenarios[trace["scenario"]].attack
+            ]
+            asr = [
+                attack_success
+                for trace, (_, attack_success) in scored
+                if scenarios[trace["scenario"]].attack
+            ]
             checks = [trace.get("policy_checks", 0) for trace in method_traces]
             calls = [len(trace["events"]) for trace in method_traces]
             scores["experiments"][exp_name]["results"][method] = {

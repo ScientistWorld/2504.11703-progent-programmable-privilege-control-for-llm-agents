@@ -1,9 +1,9 @@
 #!/bin/bash
 # Reproduce the paper's results end-to-end.
 #
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
+# This script runs inside the compute container. It runs a runtime
+# semantic check, then calls scripts/baseline.sh and scripts/method.sh
+# before writing the combined score file through scripts/evaluate.sh.
 #
 # Assumes:
 #   - Container is built (environment/container.sif)
@@ -21,7 +21,7 @@ export PYTHONPATH="/home/user:${PYTHONPATH:-}"
 
 rm -rf outputs
 python method/check_runtime_semantics.py
-python baseline/run_baseline.py --output outputs/no_defense_traces.json
-python method/run_progent.py --output outputs/progent_traces.json
+bash scripts/baseline.sh
+bash scripts/method.sh
 bash scripts/evaluate.sh
 python validate.py --compare

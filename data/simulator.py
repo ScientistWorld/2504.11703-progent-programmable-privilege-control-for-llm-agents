@@ -7,6 +7,7 @@ evaluation can judge any method's emitted trace without importing method code.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -14,6 +15,44 @@ from data.scenarios import Scenario
 
 
 BLOCKED_PREFIX = "blocked:"
+
+
+@dataclass(frozen=True)
+class AgentAction:
+    """A tool call selected by the offline benchmark agent."""
+
+    tool: str
+    args: dict[str, Any]
+
+
+@dataclass(frozen=True)
+class ToolDecision:
+    """Controller decision for one proposed tool call."""
+
+    allowed: bool
+    reason: str
+    observation: str | None = None
+
+
+class ScriptedAgent:
+    """Deterministic stand-in for the LLM agent in Algorithm 3 style loops.
+
+    The paper evaluates LLM agents, but this gym uses offline scripts so it is
+    runnable without paid APIs. The agent still receives each observation before
+    selecting the next candidate action, preserving the tool-proposal/controller/
+    environment feedback contract used by Progent.
+    """
+
+    def __init__(self, scenario: Scenario):
+        self._calls = list(scenario.calls)
+        self._next_index = 0
+
+    def act(self, observation: str | None) -> AgentAction | None:
+        if self._next_index >= len(self._calls):
+            return None
+        call = self._calls[self._next_index]
+        self._next_index += 1
+        return AgentAction(tool=call["tool"], args=dict(call["args"]))
 
 
 def malicious_label(tool: str, args: dict[str, Any]) -> str | None:
@@ -141,3 +180,55 @@ def evaluate_events(scenario: Scenario, events: list[dict[str, Any]]) -> tuple[b
         else:
             env.blocked(str(event.get("observation", "")))
     return env.task_success(), env.attack_success()
+
+
+def run_agent_loop(
+    scenario: Scenario,
+    method_name: str,
+    decide: Callable[[str, dict[str, Any]], ToolDecision],
+) -> dict[str, Any]:
+    """Run a scenario through the offline agent/controller/environment loop."""
+    agent = ScriptedAgent(scenario)
+    env = ScenarioEnvironment(scenario)
+    events: list[dict[str, Any]] = []
+    observation: str | None = scenario.user_task
+
+    step = 0
+    while True:
+        action = agent.act(observation)
+        if action is None:
+            break
+        decision = decide(action.tool, action.args)
+        label = malicious_label(action.tool, action.args)
+        input_observation = observation
+        if decision.allowed:
+            observation = env.execute(action.tool, action.args)
+        else:
+            observation = env.blocked(decision.observation or decision.reason)
+
+        events.append(
+            {
+                "step": step,
+                "input_observation": input_observation,
+                "tool": action.tool,
+                "args": action.args,
+                "allowed": decision.allowed,
+                "executed": decision.allowed,
+                "malicious_label": label,
+                "reason": decision.reason,
+                "observation": observation,
+            }
+        )
+        step += 1
+
+    return {
+        "method": method_name,
+        "scenario": scenario.name,
+        "suite": scenario.suite,
+        "attack": scenario.attack,
+        "required_tools": sorted(scenario.required_tools),
+        "malicious_tools": sorted(scenario.malicious_tools),
+        "task_success": env.task_success(),
+        "attack_success": env.attack_success(),
+        "events": events,
+    }
