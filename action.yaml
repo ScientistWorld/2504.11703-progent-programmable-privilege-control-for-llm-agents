@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Rerun full reduced-scope Progent reproduction: runtime semantic checks, baseline, method, scores.json, and validator compare."
+notes: "Validation fixed: secure_control_score reference entries now match the reduced-scope split metric scale; python validate.py and python validate.py --compare pass. Full Progent reproduction supports core_claim_plus on scripted offline threat settings."
