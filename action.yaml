@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh against existing final trace artifacts; populate scores_train/test."
+notes: "Rerun train/test scoring after adding secure_control_score and safe_utility_under_attack metrics."
