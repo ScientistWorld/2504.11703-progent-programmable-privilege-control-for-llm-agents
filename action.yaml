@@ -4,5 +4,5 @@
 action: done
 gpus: 0
 test: false
-milestone: core_claim
-notes: "Core claim reproduced and packaged. Progent's deterministic tool-call policy runtime reduces ASR to 0% on the scripted benchmark while preserving required benign tool execution; reproduce.sh and validate.py --compare pass."
+milestone: core_claim_plus
+notes: "Audited and strengthened the reproduction. The Progent runtime implements the paper's deterministic policy enforcement algorithm, semantic checks now cover priority/default-deny/dynamic-update behavior, and reproduce.sh plus validate.py --compare pass across four scripted threat settings with Progent at 0% ASR."

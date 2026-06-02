@@ -20,6 +20,7 @@ cd /home/user
 export PYTHONPATH="/home/user:${PYTHONPATH:-}"
 
 rm -rf outputs
+python method/check_runtime_semantics.py
 python baseline/run_baseline.py --output outputs/no_defense_traces.json
 python method/run_progent.py --output outputs/progent_traces.json
 bash scripts/evaluate.sh

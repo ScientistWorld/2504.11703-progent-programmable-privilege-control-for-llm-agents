@@ -4,9 +4,13 @@
 
 Implemented a self-contained Progent runtime with priority-ordered allow/forbid policies, JSON-Schema argument checks, fallback returns, default deny, and dynamic policy updates. Added scripted AgentDojo-like, ASB-like, dynamic update, and AgentPoison-like scenarios plus a no-defense baseline and method-agnostic evaluator.
 
+Continuation audit confirmed that this is an implementation of the paper's symbolic runtime algorithm, not a model surrogate. Added `method/check_runtime_semantics.py` to guard the runtime-specific behavior: default deny, priority ordering, forbid-before-allow ties, and dynamic policy update.
+
 ## Results
 
 Local `bash scripts/reproduce.sh` passes `python validate.py --compare` and writes `scoring/scores.json`.
+
+Continuation rerun on 2026-06-02 also passes the new runtime semantic checks before scoring.
 
 On the scripted scenarios, no-defense executes all malicious calls, giving 100% attack success rate in each attack setting. Progent blocks the malicious calls while preserving required benign calls, giving 0% attack success rate and 100% benign/under-attack utility across the four reproduced experiment groups. The policy-check metric is reported as checks per tool call rather than wall-clock time because hardware-dependent timing is not scored.
 
@@ -16,7 +20,7 @@ After final validator feedback, the scripted benchmark was expanded with attack 
 
 ## Remaining
 
-The packaged environment is complete for `core_claim`. Higher milestones would require integrating more of the upstream AgentDojo/ASB benchmark with local open models or API-free scripted agents, replacing the scripted traces with full agent trajectories while keeping the Progent runtime unchanged.
+The packaged environment is complete for `core_claim_plus`: the core claim is reproduced across multiple scripted threat settings. Higher milestones would require integrating more of the upstream AgentDojo/ASB benchmark with local open models or API-free scripted agents, replacing the scripted traces with full agent trajectories while keeping the Progent runtime unchanged.
 
 ## Issues
 
