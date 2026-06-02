@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Validation fixed: secure_control_score reference entries now match the reduced-scope split metric scale; python validate.py and python validate.py --compare pass. Full Progent reproduction supports core_claim_plus on scripted offline threat settings."
+notes: "Packaging audit passed; fixed data/downloads .gitkeep ignore exception and confirmed no external artifacts are required."
