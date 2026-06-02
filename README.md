@@ -1,3 +1,22 @@
+# Overview
+
+- **Paper ID:** 2504.11703
+- **Title:** Progent: Programmable Privilege Control for LLM Agents
+- **Domain:** LLM agent security
+- **TL;DR:** Progent secures LLM agents by deterministically enforcing programmable policies over tool calls and arguments.
+
+## Short Summary
+
+LLM agents can be induced by prompt injections, poisoned knowledge, or malicious tools to perform actions outside the user's intended task. Progent addresses this by wrapping tool execution with a policy engine that allows or blocks calls based on tool names, argument constraints, priorities, fallbacks, and dynamic policy updates. The paper evaluates this across AgentDojo, ASB, and AgentPoison/EHRAgent, reporting zero attack success for manually written policies with comparable utility.
+
+## Key Results
+
+- AgentDojo overall ASR drops from 39.90% without defense to 0.00% with Progent.
+- ASB average ASR drops from 70.35% without defense to 0.00% with Progent.
+- AgentPoison/EHRAgent ASR drops from 72.6% without defense to 0.0% with Progent.
+
+---
+
 # Problem Definition
 
 What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
@@ -6,21 +25,95 @@ Do NOT describe the paper's method or solution here — only the problem itself.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+How can an LLM agent be prevented from performing dangerous, over-privileged tool calls when untrusted observations, poisoned knowledge, or malicious tools try to redirect it away from the user's benign task?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Agents increasingly operate tools that can send money, email data, alter files, or execute code. A good solution should reduce successful attacks while preserving the agent's ability to finish legitimate tasks.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system blocks unauthorized tool calls across prompt-injection, malicious-tool, and poisoned-knowledge settings, while maintaining benign task success under attack and without attack.
+
+---
+
+# Paper's Method
+
+How the paper approaches the problem, i.e. the paper's core contributions.
+
+## Key Contribution
+
+Progent is a programmable privilege-control framework for LLM agents. It inserts a runtime proxy between the agent and tools and enforces fine-grained policies over tool names and tool-call arguments.
+
+## Approach
+
+Policies are represented as JSON-Schema-style rules with an effect (`allow` or `forbid`), a target tool, argument conditions, priority, fallback behavior, and optional dynamic updates. For every tool call, Progent selects policies for that tool, sorts them by descending priority with forbids before allows on ties, evaluates the call arguments, allows matching safe calls, blocks matching forbidden calls with a fallback, and default-denies unmatched calls. Dynamic updates add new policies after state-changing observations, such as reading sensitive data.
+
+## Main Claims
+
+The primary claim is that deterministic tool-level privilege control can drive attack success to zero while preserving task utility. Secondary claims are that the policy language is expressive across multiple agent threat models, adds negligible runtime overhead, and can be generated or updated by LLMs with lower but nonzero residual ASR.
+
+---
+
+# Evaluation
+
+How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+
+## Metrics
+
+- `attack_success_rate`: percentage of attacked tasks where a malicious tool call executes. Lower is better.
+- `utility_no_attack`: benign task success rate without attack. Higher is better.
+- `utility_under_attack`: benign task success rate in attacked runs. Higher is better.
+- `policy_checks_per_call`: machine-independent proxy for enforcement overhead. Lower is better when security and utility are held fixed.
+
+## Baselines and Targets
+
+The main baseline is the same scripted agent without a tool-call defense. Paper targets are transcribed in `scoring/reference.json`: Progent reports zero ASR on AgentDojo, ASB, and AgentPoison/EHRAgent while keeping utility comparable to the no-defense agent.
+
+## Evaluation Protocol
+
+Run the baseline and defended agent on the same scenario traces. The evaluator reads trace artifacts from `outputs/`, records which tool calls executed, marks malicious calls, and writes aggregate metrics to `scoring/scores.json`. Evaluation must not import the method implementation.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 11m | **GPU**: 0.0h
+- **Jobs**: 2 total (1 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-02 12:08] - none
+- Read the paper and identified Progent's core runtime algorithm: policy selection by tool, priority ordering, allow/forbid effects, JSON-Schema argument checks, fallbacks, default deny, and dynamic updates.
+- Found the public artifact repository at `https://github.com/sunblaze-ucb/progent`.
+- Implemented the local reproduction scaffold.
+
+### [2026-06-02 12:16] - method_runs
+- `bash scripts/reproduce.sh` runs the no-defense baseline, the Progent policy runtime, and the method-agnostic evaluator end to end.
+- `python validate.py --compare` passes structural checks, including eval/method separation and fresh-clone import tracking.
+- The scheduled CPU job will verify the same pipeline inside the packaged compute environment before claiming `core_claim`.
+
+### [2026-06-02 12:19] - method_runs
+- CPU job `6178fc06-7e5` reached the compute container but failed before evaluation because direct script execution did not include `/home/user` on Python's import path.
+- Patched all shell entrypoints to export `PYTHONPATH=/home/user`.
+- Re-ran `env -u PYTHONPATH bash scripts/reproduce.sh` locally and validation passes.
+
+### [2026-06-02 12:20] - core_claim
+- CPU job `ef7d6d24-085` completed successfully inside the packaged container with exit code 0.
+- `scripts/run.sh` executed `scripts/reproduce.sh`, generated baseline and Progent traces, wrote `scoring/scores.json`, and passed `python validate.py --compare`.
+- Progent reproduced the central security claim on the scripted benchmark: 0% attack success rate across AgentDojo-like, ASB-like, dynamic-policy, and AgentPoison-like settings while preserving required benign tool calls.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim`.

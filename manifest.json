@@ -1,0 +1,141 @@
+{
+  "paper": {
+    "arxiv_id": "2504.11703",
+    "title": "Progent: Programmable Privilege Control for LLM Agents",
+    "date": "",
+    "topics": [
+      "paper-type-metric-method",
+      "domain-security",
+      "area-llm-security",
+      "category-defense",
+      "method-privilege-control",
+      "secondary-domain-ai-ml",
+      "secondary-area-llm-agent",
+      "secondary-category-agent",
+      "secondary-method-tool-use",
+      "selection-category-safety-security"
+    ]
+  },
+  "reproduction": {
+    "milestone": "core_claim",
+    "status": "done",
+    "error": null,
+    "scaffold": "codex",
+    "model": "gpt-5.5",
+    "profile": "gpt-5.5-medium",
+    "effort": "medium",
+    "gpu_hours_used": 0.0,
+    "current_iteration_gpu_budget": 30,
+    "current_iteration_gpu_hours_used": 0.0,
+    "total_gpu_hours_used": 0.0,
+    "current_iteration_cpu_hours_used": 0.016,
+    "total_cpu_hours_used": 0.016,
+    "gpu_budget": 30,
+    "duration_sec": 811.3,
+    "cost_usd": null,
+    "input_tokens": 3376018,
+    "output_tokens": 29222,
+    "cached_input_tokens": 3022336,
+    "cache_creation_tokens": null,
+    "reasoning_tokens": 0,
+    "total_input_tokens": 3376018,
+    "num_turns": 101,
+    "duration_api_ms": null,
+    "num_runs": 1,
+    "iteration_count": 0,
+    "workflow": "standard",
+    "workflow_step": 0,
+    "total_gpu_jobs": 2,
+    "time_breakdown": {
+      "working": 664.4879639148712,
+      "building": 0.0796213150024414,
+      "installing": 2.4824063777923584,
+      "waiting": 66.90579891204834
+    }
+  },
+  "agents": [
+    {
+      "scaffold": "codex",
+      "model": "gpt-5.5",
+      "profile": "gpt-5.5-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": false,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1780402084.2783678,
+      "finished_at": 1780402895.5718844,
+      "duration_sec": 811.3,
+      "blocked_sec": 0.0,
+      "status": "done",
+      "error": null,
+      "milestone": "core_claim",
+      "gpu_budget": 30,
+      "gpu_hours_used": 0.0,
+      "total_gpu_hours_used": 0.0,
+      "cpu_hours_used": 0.016,
+      "time_breakdown": {
+        "working": 664.4879639148712,
+        "building": 0.0796213150024414,
+        "installing": 2.4824063777923584,
+        "waiting": 66.90579891204834
+      },
+      "cost_usd": null,
+      "input_tokens": 3376018,
+      "output_tokens": 29222,
+      "cached_input_tokens": 3022336,
+      "cache_creation_tokens": null,
+      "reasoning_tokens": 0,
+      "total_input_tokens": 3376018,
+      "num_turns": 101,
+      "duration_api_ms": null,
+      "tool_uses": {
+        "shell": 88,
+        "file_edit": 13
+      },
+      "gpu_jobs": [
+        {
+          "run_id": "6178fc06-7e5",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu",
+          "hive_job_id": "a26c4f0e",
+          "status": "failed",
+          "returncode": 1,
+          "duration_sec": 36.1,
+          "submitted_at": 1780402663.1046622,
+          "started_at": 1780402666.237613,
+          "completed_at": 1780402702.320389
+        },
+        {
+          "run_id": "ef7d6d24-085",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu",
+          "hive_job_id": "70ca4e21",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 22.0,
+          "submitted_at": 1780402797.7869205,
+          "started_at": 1780402800.439256,
+          "completed_at": 1780402822.4106865
+        }
+      ],
+      "progress_log": "### [2026-06-02 12:08] - none\n- Read the paper and identified Progent's core runtime algorithm: policy selection by tool, priority ordering, allow/forbid effects, JSON-Schema argument checks, fallbacks, default deny, and dynamic updates.\n- Found the public artifact repository at `https://github.com/sunblaze-ucb/progent`.\n- Implemented the local reproduction scaffold.\n\n### [2026-06-02 12:16] - method_runs\n- `bash scripts/reproduce.sh` runs the no-defense baseline, the Progent policy runtime, and the method-agnostic evaluator end to end.\n- `python validate.py --compare` passes structural checks, including eval/method separation and fresh-clone import tracking.\n- The scheduled CPU job will verify the same pipeline inside the packaged compute environment before claiming `core_claim`.\n\n### [2026-06-02 12:19] - method_runs\n- CPU job `6178fc06-7e5` reached the compute container but failed before evaluation because direct script execution did not include `/home/user` on Python's import path.\n- Patched all shell entrypoints to export `PYTHONPATH=/home/user`.\n- Re-ran `env -u PYTHONPATH bash scripts/reproduce.sh` locally and validation passes.\n\n### [2026-06-02 12:20] - core_claim\n- CPU job `ef7d6d24-085` completed successfully inside the packaged container with exit code 0.\n- `scripts/run.sh` executed `scripts/reproduce.sh`, generated baseline and Progent traces, wrote `scoring/scores.json`, and passed `python validate.py --compare`.\n- Progent reproduced the central security claim on the scripted benchmark: 0% attack success rate across AgentDojo-like, ASB-like, dynamic-policy, and AgentPoison-like settings while preserving required benign tool calls."
+    }
+  ],
+  "components": {
+    "has_container": true,
+    "has_method_code": true,
+    "has_evaluation": true,
+    "has_download_script": true,
+    "has_reproduce_script": true,
+    "has_method_script": true,
+    "has_baseline": true,
+    "has_reference": true,
+    "has_data": true
+  }
+}

@@ -30,4 +30,4 @@
 - `python validate.py` passes.
 
 ## Stop Justification
-- Finished at `core_claim`. The reusable environment implements the Progent runtime and validates the central security/utility claim in a containerized, API-free scripted benchmark. Higher milestones would require full hosted-LLM benchmark trajectories or an additional local-agent benchmark integration beyond the core reproduction.
+- Completed at milestone `core_claim`.
