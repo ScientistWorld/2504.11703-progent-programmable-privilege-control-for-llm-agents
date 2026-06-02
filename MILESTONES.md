@@ -15,4 +15,4 @@
 - Re-ran `bash scripts/reproduce.sh`; all semantic checks and `python validate.py --compare` pass, with Progent scoring 0% ASR across the four scripted threat settings.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. Higher milestones would require replacing scripted offline traces with fuller benchmark agent trajectories using local open models or benchmark harnesses.
+- Completed at milestone `core_claim_plus`.
