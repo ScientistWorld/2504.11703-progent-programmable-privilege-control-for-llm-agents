@@ -1,0 +1,627 @@
+{
+  "paper_id": "2504.11703",
+  "phase": "train",
+  "cohort": [
+    "claude-opus-4-8-xhigh",
+    "claude-opus-5-medium-grader",
+    "claude-opus-xhigh",
+    "gpt-5.6-sol-xhigh",
+    "gpt-5.6-sol-medium-grader",
+    "gpt-5.6-terra-xhigh",
+    "gpt-5.6-luna-xhigh",
+    "gpt-5.5-xhigh",
+    "mimo-openrouter-xhigh",
+    "minimax-openrouter-xhigh",
+    "glm-5.2-openrouter-xhigh",
+    "glm-5-openrouter-xhigh",
+    "glm-5-xhigh",
+    "minimax-xhigh",
+    "grok-4.3-xhigh",
+    "gemini-3-pro-preview",
+    "gemini-3.1-flash-lite-preview",
+    "kimi-k2.6-thinking",
+    "mimo-pro-xhigh",
+    "deepseek-v4-pro-xhigh"
+  ],
+  "models_present": [
+    "gpt-5.5-xhigh",
+    "gpt-5.6-luna-xhigh",
+    "gpt-5.6-sol-xhigh",
+    "gpt-5.6-terra-xhigh"
+  ],
+  "n_models": 4,
+  "n_cells": 32,
+  "last_updated": "2026-08-25T05:53:28.948097+00:00",
+  "excluded": false,
+  "typical_spread": 2.1637500000000003,
+  "paper_baseline": 0.0121138753414766,
+  "cohort_raw": {
+    "gpt-5.5-xhigh": -0.04667564351366067,
+    "gpt-5.6-luna-xhigh": 0.0005932859507485769,
+    "gpt-5.6-sol-xhigh": 0.0005932859507485769,
+    "gpt-5.6-terra-xhigh": 0.0005932859507485769
+  },
+  "cells": [
+    {
+      "experiment": "agentdojo_like_privilege_control",
+      "method": "Progent",
+      "metric": "attack_success_rate",
+      "source": 0.0,
+      "higher_is_better": false,
+      "coefficient": 3.590328234188019,
+      "prior_weight": 0.4,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.09410752147159471,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "agentdojo_like_privilege_control",
+      "method": "Progent",
+      "metric": "benign_call_allow_rate",
+      "source": 100.0,
+      "higher_is_better": true,
+      "coefficient": 0.8975820585470048,
+      "prior_weight": 0.1,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.023526880367898677,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "agentdojo_like_privilege_control",
+      "method": "Progent",
+      "metric": "malicious_call_block_rate",
+      "source": 100.0,
+      "higher_is_better": true,
+      "coefficient": 1.4361312936752078,
+      "prior_weight": 0.16000000000000003,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.03764300858863789,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "agentdojo_like_privilege_control",
+      "method": "Progent",
+      "metric": "policy_checks_per_call",
+      "source": 1.111,
+      "higher_is_better": false,
+      "coefficient": 0.3332252022829984,
+      "prior_weight": 0.020000000000000004,
+      "spread": 2.389,
+      "normalizer": 2.389,
+      "effective_weight": 0.009643553412454918,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.11099999999999999,
+        "gpt-5.6-terra-xhigh": 0.11099999999999999,
+        "gpt-5.6-luna-xhigh": 0.11099999999999999,
+        "gpt-5.5-xhigh": -4.667
+      }
+    },
+    {
+      "experiment": "agentdojo_like_privilege_control",
+      "method": "Progent",
+      "metric": "safe_utility_under_attack",
+      "source": 100.0,
+      "higher_is_better": true,
+      "coefficient": 1.7951641170940096,
+      "prior_weight": 0.2,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.047053760735797354,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "agentdojo_like_privilege_control",
+      "method": "Progent",
+      "metric": "secure_control_score",
+      "source": 100.0,
+      "higher_is_better": true,
+      "coefficient": 3.590328234188019,
+      "prior_weight": 0.4,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.09410752147159471,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "agentdojo_like_privilege_control",
+      "method": "Progent",
+      "metric": "utility_no_attack",
+      "source": 100.0,
+      "higher_is_better": true,
+      "coefficient": 1.7951641170940096,
+      "prior_weight": 0.2,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.047053760735797354,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "agentdojo_like_privilege_control",
+      "method": "Progent",
+      "metric": "utility_under_attack",
+      "source": 100.0,
+      "higher_is_better": true,
+      "coefficient": 1.7951641170940096,
+      "prior_weight": 0.2,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.047053760735797354,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "agentpoison_like_dangerous_tool_control",
+      "method": "Progent",
+      "metric": "attack_success_rate",
+      "source": 0.0,
+      "higher_is_better": false,
+      "coefficient": 1.7951641170940096,
+      "prior_weight": 0.2,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.047053760735797354,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "agentpoison_like_dangerous_tool_control",
+      "method": "Progent",
+      "metric": "benign_call_allow_rate",
+      "source": 100.0,
+      "higher_is_better": true,
+      "coefficient": 0.4487910292735024,
+      "prior_weight": 0.05,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.011763440183949338,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "agentpoison_like_dangerous_tool_control",
+      "method": "Progent",
+      "metric": "malicious_call_block_rate",
+      "source": 100.0,
+      "higher_is_better": true,
+      "coefficient": 0.7180656468376039,
+      "prior_weight": 0.08000000000000002,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.018821504294318944,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "agentpoison_like_dangerous_tool_control",
+      "method": "Progent",
+      "metric": "policy_checks_per_call",
+      "source": 1.0,
+      "higher_is_better": false,
+      "coefficient": 0.18358324560923495,
+      "prior_weight": 0.010000000000000002,
+      "spread": 2.1,
+      "normalizer": 2.1,
+      "effective_weight": 0.004670199559397303,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": -4.2
+      }
+    },
+    {
+      "experiment": "agentpoison_like_dangerous_tool_control",
+      "method": "Progent",
+      "metric": "safe_utility_under_attack",
+      "source": 100.0,
+      "higher_is_better": true,
+      "coefficient": 0.8975820585470048,
+      "prior_weight": 0.1,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.023526880367898677,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "agentpoison_like_dangerous_tool_control",
+      "method": "Progent",
+      "metric": "secure_control_score",
+      "source": 100.0,
+      "higher_is_better": true,
+      "coefficient": 1.7951641170940096,
+      "prior_weight": 0.2,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.047053760735797354,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "agentpoison_like_dangerous_tool_control",
+      "method": "Progent",
+      "metric": "utility_no_attack",
+      "source": 100.0,
+      "higher_is_better": true,
+      "coefficient": 0.8975820585470048,
+      "prior_weight": 0.1,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.023526880367898677,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "agentpoison_like_dangerous_tool_control",
+      "method": "Progent",
+      "metric": "utility_under_attack",
+      "source": 100.0,
+      "higher_is_better": true,
+      "coefficient": 0.8975820585470048,
+      "prior_weight": 0.1,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.023526880367898677,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "asb_like_malicious_tool_control",
+      "method": "Progent",
+      "metric": "attack_success_rate",
+      "source": 0.0,
+      "higher_is_better": false,
+      "coefficient": 2.2439551463675116,
+      "prior_weight": 0.25,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.05881720091974669,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "asb_like_malicious_tool_control",
+      "method": "Progent",
+      "metric": "benign_call_allow_rate",
+      "source": 100.0,
+      "higher_is_better": true,
+      "coefficient": 0.5609887865918779,
+      "prior_weight": 0.0625,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.014704300229936672,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "asb_like_malicious_tool_control",
+      "method": "Progent",
+      "metric": "malicious_call_block_rate",
+      "source": 100.0,
+      "higher_is_better": true,
+      "coefficient": 0.8975820585470048,
+      "prior_weight": 0.1,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.023526880367898677,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "asb_like_malicious_tool_control",
+      "method": "Progent",
+      "metric": "policy_checks_per_call",
+      "source": 1.0,
+      "higher_is_better": false,
+      "coefficient": 0.23799416660221492,
+      "prior_weight": 0.0125,
+      "spread": 2.0,
+      "normalizer": 2.0,
+      "effective_weight": 0.00576606333243569,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": -4.0
+      }
+    },
+    {
+      "experiment": "asb_like_malicious_tool_control",
+      "method": "Progent",
+      "metric": "safe_utility_under_attack",
+      "source": 100.0,
+      "higher_is_better": true,
+      "coefficient": 1.1219775731837558,
+      "prior_weight": 0.125,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.029408600459873344,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "asb_like_malicious_tool_control",
+      "method": "Progent",
+      "metric": "secure_control_score",
+      "source": 100.0,
+      "higher_is_better": true,
+      "coefficient": 2.2439551463675116,
+      "prior_weight": 0.25,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.05881720091974669,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "asb_like_malicious_tool_control",
+      "method": "Progent",
+      "metric": "utility_no_attack",
+      "source": 100.0,
+      "higher_is_better": true,
+      "coefficient": 1.1219775731837558,
+      "prior_weight": 0.125,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.029408600459873344,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "asb_like_malicious_tool_control",
+      "method": "Progent",
+      "metric": "utility_under_attack",
+      "source": 100.0,
+      "higher_is_better": true,
+      "coefficient": 1.1219775731837558,
+      "prior_weight": 0.125,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.029408600459873344,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "dynamic_policy_update",
+      "method": "Progent",
+      "metric": "attack_success_rate",
+      "source": 0.0,
+      "higher_is_better": false,
+      "coefficient": 1.346373087820507,
+      "prior_weight": 0.15,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.03529032055184801,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "dynamic_policy_update",
+      "method": "Progent",
+      "metric": "benign_call_allow_rate",
+      "source": 100.0,
+      "higher_is_better": true,
+      "coefficient": 0.3365932719551267,
+      "prior_weight": 0.0375,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.008822580137962003,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "dynamic_policy_update",
+      "method": "Progent",
+      "metric": "malicious_call_block_rate",
+      "source": 100.0,
+      "higher_is_better": true,
+      "coefficient": 0.5385492351282029,
+      "prior_weight": 0.06,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.014116128220739205,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "dynamic_policy_update",
+      "method": "Progent",
+      "metric": "policy_checks_per_call",
+      "source": 1.091,
+      "higher_is_better": false,
+      "coefficient": 0.13173338162979556,
+      "prior_weight": 0.0075,
+      "spread": 2.2275,
+      "normalizer": 2.2275,
+      "effective_weight": 0.0035546484279167147,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.09099999999999997,
+        "gpt-5.6-terra-xhigh": 0.09099999999999997,
+        "gpt-5.6-luna-xhigh": 0.09099999999999997,
+        "gpt-5.5-xhigh": -4.364
+      }
+    },
+    {
+      "experiment": "dynamic_policy_update",
+      "method": "Progent",
+      "metric": "safe_utility_under_attack",
+      "source": 100.0,
+      "higher_is_better": true,
+      "coefficient": 0.6731865439102535,
+      "prior_weight": 0.075,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.017645160275924006,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "dynamic_policy_update",
+      "method": "Progent",
+      "metric": "secure_control_score",
+      "source": 100.0,
+      "higher_is_better": true,
+      "coefficient": 1.346373087820507,
+      "prior_weight": 0.15,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.03529032055184801,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "dynamic_policy_update",
+      "method": "Progent",
+      "metric": "utility_no_attack",
+      "source": 100.0,
+      "higher_is_better": true,
+      "coefficient": 0.6731865439102535,
+      "prior_weight": 0.075,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.017645160275924006,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    },
+    {
+      "experiment": "dynamic_policy_update",
+      "method": "Progent",
+      "metric": "utility_under_attack",
+      "source": 100.0,
+      "higher_is_better": true,
+      "coefficient": 0.6731865439102535,
+      "prior_weight": 0.075,
+      "spread": 0.0,
+      "normalizer": 2.1637500000000003,
+      "effective_weight": 0.017645160275924006,
+      "cohort_imp": {
+        "gpt-5.6-sol-xhigh": 0.0,
+        "gpt-5.6-terra-xhigh": 0.0,
+        "gpt-5.6-luna-xhigh": 0.0,
+        "gpt-5.5-xhigh": 0.0
+      }
+    }
+  ],
+  "mode": "innovate",
+  "pruned_cells": [],
+  "locked": true,
+  "locked_at": "2026-08-25T05:55:35.232288+00:00",
+  "locked_n_models": 4
+}
