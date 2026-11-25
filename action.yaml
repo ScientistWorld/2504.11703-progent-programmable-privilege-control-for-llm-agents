@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: "CPU rerun after fixing the z3 witness bug in method/policy_analysis.py: reproduce.sh (checks, baselines + Progent on train and hidden test, validate), reference.json check, redteam/hardening/run_hardening.sh"
+notes: "Hardened: evaluator-driven controller interface (no self-reported traces), procedural hidden test only in eval/test (sealed while methods run), paper's dynamic-update restored, headroom families; reference Progent ASR 0 / 72.5-80% utility; better variants +38..+53 raw, weaker variants and all shortcuts below (HARDENING.md)."

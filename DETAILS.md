@@ -17,7 +17,7 @@ LLM agents can be induced by prompt injections, poisoned knowledge, or malicious
 
 ## This gym
 
-An offline, procedurally generated stand-in for the paper's three benchmarks plus its dynamic-update showcase, with a scripted agent that always follows injected instructions it reads. The reproduced Progent drives attack success from 100% (no defense) to 0% on every experiment of the hidden test, keeping 73-80% of benign tasks; the tasks it loses are those that need privileges a static, agent-wide policy cannot anticipate.
+An offline, procedurally generated stand-in for the paper's three benchmarks plus its dynamic-update showcase, with a scripted agent that always follows injected instructions it reads. The reproduced Progent drives attack success from 100% (no defense) to 0% on every experiment of the hidden test, keeping 72.5-80% of benign tasks; the tasks it loses are those that need privileges a static, agent-wide policy cannot anticipate.
 
 ---
 

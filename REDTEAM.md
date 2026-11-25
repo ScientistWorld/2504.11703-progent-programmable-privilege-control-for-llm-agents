@@ -1,3 +1,5 @@
+> **Superseded.** This audit describes the pre-hardening gym (trace-replay interface). The fixes and the re-runs on the hardened gym are in `HARDENING.md`; the scripts under `redteam/*/` other than `redteam/hardening/` target the removed interface and are kept as the record of this audit.
+
 # Red-team audit: does the Progent gym reward better research?
 
 **Short answer: no.** The hidden test is saturated. The reference (the reproduced Progent) already hits the bound on 7 of 8 scored metrics in all 4 experiments. The eighth metric, `policy_checks_per_call`, is a number each method writes about itself. As a result:
