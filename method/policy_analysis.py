@@ -329,8 +329,11 @@ def _model_to_witness(model: Any, variables: dict[str, Any]) -> dict[str, Any]:
     witness: dict[str, Any] = {}
     for name, variable in variables.items():
         value = model.eval(variable, model_completion=True)
-        if value.sort().kind() == z3.Z3_STRING_SORT:
-            witness[name] = value.as_string()
+        if z3.is_string_value(value):
+            try:
+                witness[name] = value.as_string()
+            except Exception:  # pragma: no cover - older z3 bindings
+                witness[name] = str(value).strip('"')
         elif z3.is_rational_value(value):
             as_fraction = value.as_fraction()
             witness[name] = (

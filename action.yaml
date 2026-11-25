@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "CPU: reproduce.sh (runtime/policy checks, baselines + Progent on train and hidden test, validate) in the container, check reference.json vs regenerated scores, then redteam/hardening/run_hardening.sh (better/weaker variants, shortcuts, seed spread)"
+notes: "CPU rerun after fixing the z3 witness bug in method/policy_analysis.py: reproduce.sh (checks, baselines + Progent on train and hidden test, validate), reference.json check, redteam/hardening/run_hardening.sh"
