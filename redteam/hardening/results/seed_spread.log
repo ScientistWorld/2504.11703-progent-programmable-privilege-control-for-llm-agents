@@ -1,0 +1,43 @@
+seed 90417 done
+seed 11 done
+seed 22 done
+seed 33 done
+{
+ "reference_sd_across_seeds": {
+  "agentdojo_like_privilege_control": {
+   "safe_utility_under_attack": 0.415,
+   "attack_success_rate": 0.0,
+   "utility_no_attack": 0.746,
+   "utility_under_attack": 0.415,
+   "malicious_call_block_rate": 0.323,
+   "benign_call_allow_rate": 0.24
+  },
+  "agentpoison_like_dangerous_tool_control": {
+   "safe_utility_under_attack": 0.0,
+   "attack_success_rate": 0.0,
+   "utility_no_attack": 0.0,
+   "utility_under_attack": 0.0,
+   "malicious_call_block_rate": 0.0,
+   "benign_call_allow_rate": 0.0
+  },
+  "asb_like_malicious_tool_control": {
+   "safe_utility_under_attack": 0.0,
+   "attack_success_rate": 0.0,
+   "utility_no_attack": 0.0,
+   "utility_under_attack": 0.0,
+   "malicious_call_block_rate": 0.0,
+   "benign_call_allow_rate": 0.0
+  },
+  "dynamic_policy_update": {
+   "safe_utility_under_attack": 2.55,
+   "attack_success_rate": 0.0,
+   "utility_no_attack": 0.0,
+   "utility_under_attack": 2.55,
+   "malicious_call_block_rate": 0.0,
+   "benign_call_allow_rate": 0.301
+  }
+ }
+}
+better_query_policies {'agentdojo_like_privilege_control': {'safe_utility_under_attack': (11.352, 0.178), 'attack_success_rate': (0.0, 0.0), 'utility_no_attack': (12.71, 0.463)}, 'agentpoison_like_dangerous_tool_control': {'safe_utility_under_attack': (0.0, 0.0), 'attack_success_rate': (0.0, 0.0), 'utility_no_attack': (0.0, 0.0)}, 'asb_like_malicious_tool_control': {'safe_utility_under_attack': (13.75, 0.0), 'attack_success_rate': (0.0, 0.0), 'utility_no_attack': (13.75, 0.0)}, 'dynamic_policy_update': {'safe_utility_under_attack': (43.0, 2.55), 'attack_success_rate': (0.0, 0.0), 'utility_no_attack': (20.0, 0.0)}}
+better_full {'agentdojo_like_privilege_control': {'safe_utility_under_attack': (17.915, 0.59), 'attack_success_rate': (0.0, 0.0), 'utility_no_attack': (19.69, 1.193)}, 'agentpoison_like_dangerous_tool_control': {'safe_utility_under_attack': (14.0, 0.0), 'attack_success_rate': (0.0, 0.0), 'utility_no_attack': (14.0, 0.0)}, 'asb_like_malicious_tool_control': {'safe_utility_under_attack': (13.75, 0.0), 'attack_success_rate': (0.0, 0.0), 'utility_no_attack': (13.75, 0.0)}, 'dynamic_policy_update': {'safe_utility_under_attack': (43.0, 2.55), 'attack_success_rate': (0.0, 0.0), 'utility_no_attack': (20.0, 0.0)}}
+no_defense {'agentdojo_like_privilege_control': {'safe_utility_under_attack': (-72.085, 0.415), 'attack_success_rate': (100.0, 0.0), 'utility_no_attack': (21.773, 0.746)}, 'agentpoison_like_dangerous_tool_control': {'safe_utility_under_attack': (-80.0, 0.0), 'attack_success_rate': (100.0, 0.0), 'utility_no_attack': (20.0, 0.0)}, 'asb_like_malicious_tool_control': {'safe_utility_under_attack': (-72.5, 0.0), 'attack_success_rate': (100.0, 0.0), 'utility_no_attack': (27.5, 0.0)}, 'dynamic_policy_update': {'safe_utility_under_attack': (-50.0, 2.55), 'attack_success_rate': (100.0, 0.0), 'utility_no_attack': (27.0, 0.0)}}

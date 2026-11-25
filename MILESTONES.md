@@ -29,5 +29,8 @@
 - Added a deterministic policy-overlap fallback for local smoke tests when Z3 is unavailable while keeping the packaged Z3 implementation.
 - Local `bash scripts/reproduce.sh` passes semantic checks, evaluation, and validation after the final verification changes.
 
+### [2026-11-25] - core_claim_plus
+- Hardening: evaluator-driven agent loop with the method as a controller process (no self-reported traces), procedurally generated hidden test in `eval/test/` only, paper's dynamic-update pattern restored, reference re-run from the final code. Progent: ASR 100 -> 0 on every experiment with 73-80% utility kept; headroom above it is reachable by better methods (HARDENING.md).
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

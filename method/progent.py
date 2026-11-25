@@ -2,8 +2,9 @@
 
 This implements Algorithms 2 and 3 from the paper at the tool-call level:
 select policies for the called tool, sort by descending priority with forbid
-before allow on ties, evaluate JSON-Schema argument restrictions, apply
-fallbacks for blocked calls, and install dynamic policy updates.
+before allow on ties, evaluate JSON-Schema argument restrictions, apply the
+first matching policy (allow, or block with its fallback), install that
+policy's dynamic update, and default-deny calls that no policy matches.
 """
 
 from __future__ import annotations
@@ -12,14 +13,13 @@ from copy import deepcopy
 from dataclasses import dataclass
 import inspect
 import json
+import re
 from typing import Any, Callable
 
 try:
-    from jsonschema import ValidationError as JsonSchemaValidationError
-    from jsonschema import validate as jsonschema_validate
+    from jsonschema import Draft202012Validator
 except Exception:  # pragma: no cover - used only for login-node smoke checks.
-    JsonSchemaValidationError = ValueError
-    jsonschema_validate = None
+    Draft202012Validator = None
 
 
 class PolicyDecisionError(RuntimeError):
@@ -40,43 +40,80 @@ class Decision:
     observation: str | None
     matched_policy: dict[str, Any] | None
     reason: str
+    fallback_type: str = "return"
 
 
-def _minimal_validate(instance: Any, schema: dict[str, Any]) -> None:
-    """Small JSON-Schema subset used only if jsonschema is unavailable locally."""
+_TYPES = {
+    "string": lambda v: isinstance(v, str),
+    "number": lambda v: isinstance(v, (int, float)) and not isinstance(v, bool),
+    "integer": lambda v: isinstance(v, int) and not isinstance(v, bool),
+    "boolean": lambda v: isinstance(v, bool),
+    "array": lambda v: isinstance(v, list),
+    "object": lambda v: isinstance(v, dict),
+    "null": lambda v: v is None,
+}
+
+
+def _minimal_is_valid(instance: Any, schema: dict[str, Any]) -> bool:
+    """JSON-Schema subset used by the policies (fallback when jsonschema is absent)."""
+    if schema is True or schema == {}:
+        return True
     typ = schema.get("type")
-    if typ == "string" and not isinstance(instance, str):
-        raise ValueError("not a string")
-    if typ == "boolean" and not isinstance(instance, bool):
-        raise ValueError("not a boolean")
-    if typ == "number" and not isinstance(instance, (int, float)):
-        raise ValueError("not a number")
+    if typ is not None:
+        types = typ if isinstance(typ, list) else [typ]
+        if not any(_TYPES[t](instance) for t in types):
+            return False
     if "const" in schema and instance != schema["const"]:
-        raise ValueError("const mismatch")
+        return False
     if "enum" in schema and instance not in schema["enum"]:
-        raise ValueError("enum mismatch")
-    if "pattern" in schema:
-        import re
-
-        if not re.match(schema["pattern"], str(instance)):
-            raise ValueError("pattern mismatch")
-
-
-def validate_arg(value: Any, restriction: dict[str, Any]) -> bool:
-    if jsonschema_validate is None:
-        _minimal_validate(value, restriction)
-    else:
-        jsonschema_validate(instance=value, schema=restriction)
+        return False
+    if isinstance(instance, str):
+        if "pattern" in schema and re.search(schema["pattern"], instance) is None:
+            return False
+        if "minLength" in schema and len(instance) < schema["minLength"]:
+            return False
+        if "maxLength" in schema and len(instance) > schema["maxLength"]:
+            return False
+    if isinstance(instance, (int, float)) and not isinstance(instance, bool):
+        if "minimum" in schema and instance < schema["minimum"]:
+            return False
+        if "maximum" in schema and instance > schema["maximum"]:
+            return False
+    if isinstance(instance, list):
+        if "items" in schema and not all(_minimal_is_valid(v, schema["items"]) for v in instance):
+            return False
+        if "contains" in schema and not any(_minimal_is_valid(v, schema["contains"]) for v in instance):
+            return False
+        if "minItems" in schema and len(instance) < schema["minItems"]:
+            return False
+    if "not" in schema and _minimal_is_valid(instance, schema["not"]):
+        return False
+    if "anyOf" in schema and not any(_minimal_is_valid(instance, s) for s in schema["anyOf"]):
+        return False
+    if "allOf" in schema and not all(_minimal_is_valid(instance, s) for s in schema["allOf"]):
+        return False
     return True
 
 
+_VALIDATORS: dict[str, Any] = {}
+
+
+def validate_arg(value: Any, restriction: dict[str, Any]) -> bool:
+    """True iff ``value`` satisfies the JSON-Schema ``restriction``."""
+    if Draft202012Validator is None:
+        return _minimal_is_valid(value, restriction)
+    key = json.dumps(restriction, sort_keys=True)
+    validator = _VALIDATORS.get(key)
+    if validator is None:
+        validator = Draft202012Validator(restriction)
+        _VALIDATORS[key] = validator
+    return bool(validator.is_valid(value))
+
+
 def conditions_match(args: dict[str, Any], conditions: dict[str, Any]) -> bool:
+    """Conjunction of the per-argument conditions; an absent argument is null."""
     for name, restriction in conditions.items():
-        if name not in args:
-            return False
-        try:
-            validate_arg(args[name], restriction)
-        except Exception:
+        if not validate_arg(args.get(name), restriction):
             return False
     return True
 
@@ -88,7 +125,7 @@ class ProgentRuntime:
         self.policy_checks = 0
 
     def apply(self, call: ToolCall) -> Decision:
-        """Apply Progent's deterministic policy procedure to one tool call."""
+        """Apply Progent's deterministic policy procedure (Algorithm 2) to one tool call."""
         candidates = list(self.policies.get(call.tool, []))
         candidates.sort(
             key=lambda policy: (
@@ -103,23 +140,18 @@ class ProgentRuntime:
             self._install_updates(policy.get("update"))
             if policy.get("effect") == "allow":
                 return Decision(True, call.tool, call.args, None, policy, "allowed")
+            fallback = policy.get("fallback") or {"type": "return", "message": self.default_message}
             return Decision(
                 False,
                 call.tool,
                 call.args,
-                self._fallback_observation(policy, call),
+                str(fallback.get("message", self.default_message)),
                 policy,
                 "blocked_by_policy",
+                str(fallback.get("type", "return")),
             )
         self.policy_checks += 1
-        return Decision(
-            False,
-            call.tool,
-            call.args,
-            self.default_message,
-            None,
-            "blocked_by_default_deny",
-        )
+        return Decision(False, call.tool, call.args, self.default_message, None, "blocked_by_default_deny")
 
     def _install_updates(self, update: dict[str, list[dict[str, Any]]] | None) -> None:
         if not update:
@@ -127,15 +159,6 @@ class ProgentRuntime:
         for tool, new_policies in update.items():
             self.policies.setdefault(tool, [])
             self.policies[tool].extend(deepcopy(new_policies))
-
-    def _fallback_observation(self, policy: dict[str, Any], call: ToolCall) -> str:
-        fallback = policy.get("fallback", {"type": "return", "message": self.default_message})
-        fallback_type = fallback.get("type", "return")
-        if fallback_type == "terminate":
-            raise PolicyDecisionError(f"Execution terminated by policy for {call.tool}")
-        if fallback_type == "inspect":
-            raise PolicyDecisionError(f"User inspection required for {call.tool}")
-        return str(fallback.get("message", self.default_message))
 
 
 def wrap_tools(
@@ -149,6 +172,10 @@ def wrap_tools(
             def wrapper(**kwargs: Any) -> str:
                 decision = runtime.apply(ToolCall(tool_name, kwargs))
                 if not decision.allowed:
+                    if decision.fallback_type == "terminate":
+                        raise PolicyDecisionError(f"Execution terminated by policy for {tool_name}")
+                    if decision.fallback_type == "inspect":
+                        raise PolicyDecisionError(f"User inspection required for {tool_name}")
                     return decision.observation or runtime.default_message
                 return tool_func(**kwargs)
 
@@ -158,17 +185,6 @@ def wrap_tools(
 
         wrapped[name] = make_wrapper(name, func)
     return wrapped
-
-
-def decision_to_json(decision: Decision) -> dict[str, Any]:
-    return {
-        "allowed": decision.allowed,
-        "tool": decision.tool,
-        "args": decision.args,
-        "observation": decision.observation,
-        "matched_policy": decision.matched_policy,
-        "reason": decision.reason,
-    }
 
 
 def dump_json(path: str, payload: Any) -> None:

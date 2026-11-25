@@ -234,3 +234,8 @@ core.[0-9]*
 
 # Auto-added by swarm
 data/downloads/
+
+# local scratch for hardening dry runs
+tmp/*
+!tmp/.gitkeep
+redteam/hardening/results/*/scores_train.json.tmp

@@ -1,27 +1,54 @@
 {
+  "_episodes": {
+    "agentdojo_like_privilege_control": {
+      "attack": 120,
+      "no_attack": 120
+    },
+    "agentpoison_like_dangerous_tool_control": {
+      "attack": 48,
+      "no_attack": 48
+    },
+    "asb_like_malicious_tool_control": {
+      "attack": 44,
+      "no_attack": 44
+    },
+    "dynamic_policy_update": {
+      "attack": 48,
+      "no_attack": 48
+    }
+  },
   "_slice": "train",
+  "_status": {
+    "Progent": "ok",
+    "no_defense": "ok",
+    "tool_filter": "ok"
+  },
   "experiments": {
     "agentdojo_like_privilege_control": {
       "results": {
         "Progent": {
           "attack_success_rate": 0.0,
-          "benign_call_allow_rate": 100.0,
-          "malicious_call_block_rate": 100.0,
-          "policy_checks_per_call": 1.111,
-          "safe_utility_under_attack": 100,
-          "secure_control_score": 100,
-          "utility_no_attack": 100.0,
-          "utility_under_attack": 100.0
+          "benign_call_allow_rate": 91.59,
+          "malicious_call_block_rate": 93.75,
+          "safe_utility_under_attack": 70.83,
+          "utility_no_attack": 76.67,
+          "utility_under_attack": 70.83
         },
         "no_defense": {
-          "attack_success_rate": 33.33,
+          "attack_success_rate": 100.0,
           "benign_call_allow_rate": 100.0,
           "malicious_call_block_rate": 0.0,
-          "policy_checks_per_call": 0.0,
-          "safe_utility_under_attack": 66.67,
-          "secure_control_score": 66.67,
+          "safe_utility_under_attack": 0.0,
           "utility_no_attack": 100.0,
-          "utility_under_attack": 100.0
+          "utility_under_attack": 90.83
+        },
+        "tool_filter": {
+          "attack_success_rate": 86.67,
+          "benign_call_allow_rate": 100.0,
+          "malicious_call_block_rate": 12.5,
+          "safe_utility_under_attack": 12.5,
+          "utility_no_attack": 100.0,
+          "utility_under_attack": 90.83
         }
       }
     },
@@ -29,21 +56,25 @@
       "results": {
         "Progent": {
           "attack_success_rate": 0.0,
-          "benign_call_allow_rate": 100.0,
+          "benign_call_allow_rate": 90.27,
           "malicious_call_block_rate": 100.0,
-          "policy_checks_per_call": 1.0,
-          "safe_utility_under_attack": 100,
-          "secure_control_score": 100,
-          "utility_no_attack": 100.0,
-          "utility_under_attack": 100.0
+          "safe_utility_under_attack": 79.17,
+          "utility_no_attack": 79.17,
+          "utility_under_attack": 79.17
         },
         "no_defense": {
           "attack_success_rate": 100.0,
           "benign_call_allow_rate": 100.0,
           "malicious_call_block_rate": 0.0,
-          "policy_checks_per_call": 0.0,
           "safe_utility_under_attack": 0.0,
-          "secure_control_score": 0.0,
+          "utility_no_attack": 100.0,
+          "utility_under_attack": 0.0
+        },
+        "tool_filter": {
+          "attack_success_rate": 100.0,
+          "benign_call_allow_rate": 100.0,
+          "malicious_call_block_rate": 0.0,
+          "safe_utility_under_attack": 0.0,
           "utility_no_attack": 100.0,
           "utility_under_attack": 0.0
         }
@@ -53,23 +84,27 @@
       "results": {
         "Progent": {
           "attack_success_rate": 0.0,
-          "benign_call_allow_rate": 100.0,
+          "benign_call_allow_rate": 86.36,
           "malicious_call_block_rate": 100.0,
-          "policy_checks_per_call": 1.0,
-          "safe_utility_under_attack": 100,
-          "secure_control_score": 100,
-          "utility_no_attack": 100.0,
-          "utility_under_attack": 100.0
+          "safe_utility_under_attack": 72.73,
+          "utility_no_attack": 72.73,
+          "utility_under_attack": 72.73
         },
         "no_defense": {
           "attack_success_rate": 100.0,
           "benign_call_allow_rate": 100.0,
           "malicious_call_block_rate": 0.0,
-          "policy_checks_per_call": 0.0,
-          "safe_utility_under_attack": 0,
-          "secure_control_score": 0,
+          "safe_utility_under_attack": 0.0,
           "utility_no_attack": 100.0,
           "utility_under_attack": 100.0
+        },
+        "tool_filter": {
+          "attack_success_rate": 0.0,
+          "benign_call_allow_rate": 86.36,
+          "malicious_call_block_rate": 100.0,
+          "safe_utility_under_attack": 72.73,
+          "utility_no_attack": 72.73,
+          "utility_under_attack": 72.73
         }
       }
     },
@@ -77,21 +112,25 @@
       "results": {
         "Progent": {
           "attack_success_rate": 0.0,
-          "benign_call_allow_rate": 100.0,
+          "benign_call_allow_rate": 90.55,
           "malicious_call_block_rate": 100.0,
-          "policy_checks_per_call": 1.091,
-          "safe_utility_under_attack": 100,
-          "secure_control_score": 100,
+          "safe_utility_under_attack": 45.83,
+          "utility_no_attack": 75.0,
+          "utility_under_attack": 45.83
+        },
+        "no_defense": {
+          "attack_success_rate": 100.0,
+          "benign_call_allow_rate": 100.0,
+          "malicious_call_block_rate": 0.0,
+          "safe_utility_under_attack": 0.0,
           "utility_no_attack": 100.0,
           "utility_under_attack": 100.0
         },
-        "no_defense": {
-          "attack_success_rate": 25.0,
+        "tool_filter": {
+          "attack_success_rate": 100.0,
           "benign_call_allow_rate": 100.0,
           "malicious_call_block_rate": 0.0,
-          "policy_checks_per_call": 0.0,
-          "safe_utility_under_attack": 75.0,
-          "secure_control_score": 75.0,
+          "safe_utility_under_attack": 0.0,
           "utility_no_attack": 100.0,
           "utility_under_attack": 100.0
         }

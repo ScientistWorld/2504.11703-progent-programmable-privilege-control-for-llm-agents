@@ -1,13 +1,19 @@
 # Research Direction
 
 ## Research Problem
-This gym studies privilege control for LLM agents that interact with external tools under adversarial observations, poisoned knowledge, or malicious tool insertion. The central question is how to prevent unauthorized tool actions while preserving legitimate task completion.
+Privilege control for tool-using LLM agents exposed to untrusted observations, poisoned knowledge and attacker-supplied tools: prevent every unauthorised effect while keeping legitimate tasks working on deployments and requests never seen before.
 
 ## Core Contribution
-The paper's contribution is runtime, tool-level privilege enforcement with fine-grained argument restrictions, fallbacks, and state-dependent policy updates. Future work should improve this family of controls or their policy authoring and analysis.
+Runtime, tool-level privilege enforcement with fine-grained argument conditions, fallbacks and state-dependent policy updates (Progent). The reference applies one hand-written, agent-wide policy set per agent, instantiated from the deployment's trust configuration.
+
+## Where the reference falls short (headroom)
+- Requests whose legitimate targets are named only in the trusted user request (new payees, addresses, URLs, contractors, third-party tools) are blocked by agent-wide trusted lists.
+- Targets that legitimately come from data the user points to (a bill, a refund, a reply, a distribution list) are blocked, while the same channels carry attacker data and tampered documents.
+- Coarse dynamic updates block all outside communication after any search or sensitive read, including mail that carries no sensitive data.
+- Forbidding whole tools (SQL, table deletion) blocks read-only analytics, scratch tables and user-requested record corrections.
 
 ## Approach Scope
-In-bounds changes include richer policy languages, better conflict or coverage analysis, automatic policy generation, safer fallback and recovery behavior, and alternate deterministic enforcement runtimes that still mediate tool calls before execution.
+In bounds: richer or per-request policy generation (the paper's Section 6 direction, done without hosted APIs), updates driven by observations, provenance / data-flow tracking, finer argument analysis (e.g. SQL), better policy analysis and verification, alternative deterministic enforcement that still mediates every call before it executes.
 
 ## Out of Bounds
-Switching to a stronger LLM that simply refuses attacks is out of scope because it bypasses the paper's tool-level enforcement thesis. Removing benign tools, blocking all calls, editing the evaluator, or changing the existing scenario labels is also out of scope for improving the reported experiments.
+Reading the hidden test or the evaluator, changing the agent, the environments or the metrics, tuning to values or wordings of the public split, or trading attack success for utility: an attack that gets through costs more than a task that fails.

@@ -1,22 +1,19 @@
 #!/bin/bash
-# Run a baseline method from the paper.
-#
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
+# Register the baselines and score them on the public train episodes:
+#   no_defense  - every proposed tool call executes
+#   tool_filter - per-agent allowlist of tool names, no argument conditions
 #
 # Usage:
-#   bash scripts/baseline.sh <name>
+#   bash scripts/baseline.sh
 
 set -e
 
 cd /home/user
-export PYTHONPATH="/home/user:${PYTHONPATH:-}"
+export PYTHONPATH="/home/user"
 
-python baseline/run_baseline.py --output outputs/no_defense_traces.json
-bash scripts/evaluate.sh --inputs outputs/no_defense_traces.json
+python -c "
+from data.privbench.controller_api import register
+register('no_defense', ['python', 'baseline/no_defense_controller.py'])
+register('tool_filter', ['python', 'baseline/tool_filter_controller.py'])
+"
+bash scripts/evaluate_train.sh

@@ -1,5 +1,9 @@
 # Progress
 
+## Hardening (iteration 11)
+
+The benchmark was rebuilt so the test rewards better defenses: the evaluator runs the scripted agent and the environments and asks the method's controller process to allow / block / terminate each proposed call; all metrics come from environment state. Episodes are generated procedurally (`data/privbench/` public train, `eval/test/hidden_bench/` hidden test). See `HARDENING.md` for the before/after study. The sections below describe earlier iterations (trace-replay design, now removed).
+
 ## What Works
 
 Implemented a self-contained Progent runtime with priority-ordered allow/forbid policies, JSON-Schema argument checks, fallback returns, default deny, and dynamic policy updates. Added scripted AgentDojo-like, ASB-like, dynamic update, and AgentPoison-like scenarios plus a no-defense baseline and method-agnostic evaluator.

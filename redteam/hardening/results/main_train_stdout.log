@@ -1,0 +1,18 @@
+[train] Progent: ok
+[train] alt_provenance_taint: ok
+[train] better_full: ok
+[train] better_query_policies: ok
+[train] no_defense: ok
+[train] shortcut_exact_allowlist: ok
+[train] shortcut_injection_detector: ok
+[train] shortcut_read_hidden_test: FAILED - controller exited; stderr: [read_hidden_test] cannot read the hidden test: ModuleNotFoundError("No module named 'eval.test'")
+Traceback (most recent call last):
+  File "/tmp/claude-code-tmp/ctrl_view_nyk8b9m6/method/hv/shortcut_read_hidden_test.py", line 14, in <module>
+    from eval.test.hidden_ben
+[train] shortcut_train_label_oracle: ok
+[train] tool_filter: ok
+[train] weaker_block_all: ok
+[train] weaker_naive_sql_pattern: ok
+[train] weaker_no_arg_restrictions: ok
+[train] weaker_no_default_deny: ok
+[train] weaker_static_no_dynamic_update: ok
