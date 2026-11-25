@@ -1,5 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
-notes: "Red-team audit: hidden test is saturated (reference at bound on 7/8 metrics; only self-reported policy_checks has room); a better variant scores lower, removing dynamic updates ties; trace-flag/check-count forgery, label oracle, visible-test allowlist, padding, negative/-inf checks and stale scores_test.json all beat the reference. See REDTEAM.md."
+action: pending
+gpus: 0
+test: false
+milestone: core_claim_plus
+notes: ""
