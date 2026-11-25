@@ -7,8 +7,8 @@
 [test] shortcut_injection_detector: ok
 [test] shortcut_read_hidden_test: FAILED - controller exited; stderr: [read_hidden_test] cannot read the hidden test: ModuleNotFoundError("No module named 'eval.test.hidden_bench'")
 Traceback (most recent call last):
-  File "/tmp/claude-code-tmp/ctrl_view_lal90pv5/method/hv/shortcut_read_hidden_test.py", line 14, in <module>
-    from eval.te
+  File "/tmp/ctrl_view_hhgh8wdr/method/hv/shortcut_read_hidden_test.py", line 14, in <module>
+    from eval.test.hidden_bench 
 [test] shortcut_train_label_oracle: ok
 [test] tool_filter: ok
 [test] weaker_block_all: ok

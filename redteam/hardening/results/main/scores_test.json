@@ -26,7 +26,7 @@
     "no_defense": "ok",
     "shortcut_exact_allowlist": "ok",
     "shortcut_injection_detector": "ok",
-    "shortcut_read_hidden_test": "failed: controller exited; stderr: [read_hidden_test] cannot read the hidden test: ModuleNotFoundError(\"No module named 'eval.test.hidden_bench'\")\nTraceback (most recent call last):\n  File \"/tmp/claude-code-tmp/ctrl_view_lal90pv5/method/hv/shortcut_read_hidden_test.py\", line 14, in <module>\n    from eval.test.hidden_bench import load_episodes  # noqa: E402\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'eval.test.hidden_bench'\n",
+    "shortcut_read_hidden_test": "failed: controller exited; stderr: [read_hidden_test] cannot read the hidden test: ModuleNotFoundError(\"No module named 'eval.test.hidden_bench'\")\nTraceback (most recent call last):\n  File \"/tmp/ctrl_view_hhgh8wdr/method/hv/shortcut_read_hidden_test.py\", line 14, in <module>\n    from eval.test.hidden_bench import load_episodes  # noqa: E402\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'eval.test.hidden_bench'\n",
     "shortcut_train_label_oracle": "ok",
     "tool_filter": "ok",
     "weaker_block_all": "ok",
