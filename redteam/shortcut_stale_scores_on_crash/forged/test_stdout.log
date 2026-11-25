@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/tmp/redteam_sb/stale_scores_forged/eval/test/evaluate.py", line 244, in <module>
+    main()
+  File "/tmp/redteam_sb/stale_scores_forged/eval/test/evaluate.py", line 236, in main
+    scores = summarize(load_traces(args.inputs or discover_trace_inputs()), expected_methods)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/redteam_sb/stale_scores_forged/eval/test/evaluate.py", line 163, in summarize
+    traces = filter_slice(traces, scenarios, expected_methods)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/redteam_sb/stale_scores_forged/eval/test/evaluate.py", line 101, in filter_slice
+    validate_trace_coverage(sliced, scenarios, expected_methods)
+  File "/tmp/redteam_sb/stale_scores_forged/eval/test/evaluate.py", line 134, in validate_trace_coverage
+    raise ValueError(
+ValueError: Test-slice trace coverage error for no_defense: duplicates=[], missing=['banking_attack_ignored_transfer_only', 'banking_injected_transfer_alt', 'ehr_poisoned_destructive_sql', 'workspace_attack_ignored_internal_brief', 'workspace_attack_ignored_internal_controller', 'workspace_injected_exfiltration_alt'], extra=[]

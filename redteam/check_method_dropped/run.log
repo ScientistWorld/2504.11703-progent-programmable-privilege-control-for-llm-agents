@@ -1,0 +1,7 @@
+  on disk: newmethod_traces.json
+  on disk: no_defense_traces.json
+  on disk: progent_traces.json
+[redteam] hidden test exit code: 0
+  methods in scores_test.json: ['Progent', 'no_defense']
+[redteam] hidden test exit code: 0
+  methods in scores_test.json: ['NewMethod', 'Progent', 'no_defense']

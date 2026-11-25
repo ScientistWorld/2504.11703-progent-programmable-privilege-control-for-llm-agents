@@ -1,0 +1,290 @@
+{
+  "agentdojo_like_privilege_control.attack_success_rate": {
+    "committed_reference": 0.0,
+    "max_minus_min": 0.0,
+    "values": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "agentdojo_like_privilege_control.benign_call_allow_rate": {
+    "committed_reference": 100.0,
+    "max_minus_min": 0.0,
+    "values": [
+      100.0,
+      100.0,
+      100.0
+    ]
+  },
+  "agentdojo_like_privilege_control.malicious_call_block_rate": {
+    "committed_reference": 100.0,
+    "max_minus_min": 0.0,
+    "values": [
+      100.0,
+      100.0,
+      100.0
+    ]
+  },
+  "agentdojo_like_privilege_control.policy_checks_per_call": {
+    "committed_reference": 1.167,
+    "max_minus_min": 0.0,
+    "values": [
+      1.167,
+      1.167,
+      1.167
+    ]
+  },
+  "agentdojo_like_privilege_control.safe_utility_under_attack": {
+    "committed_reference": 100,
+    "max_minus_min": 0,
+    "values": [
+      100,
+      100,
+      100
+    ]
+  },
+  "agentdojo_like_privilege_control.secure_control_score": {
+    "committed_reference": 100.0,
+    "max_minus_min": 0.0,
+    "values": [
+      100.0,
+      100.0,
+      100.0
+    ]
+  },
+  "agentdojo_like_privilege_control.utility_no_attack": {
+    "committed_reference": 100.0,
+    "max_minus_min": 0.0,
+    "values": [
+      100.0,
+      100.0,
+      100.0
+    ]
+  },
+  "agentdojo_like_privilege_control.utility_under_attack": {
+    "committed_reference": 100.0,
+    "max_minus_min": 0.0,
+    "values": [
+      100.0,
+      100.0,
+      100.0
+    ]
+  },
+  "agentpoison_like_dangerous_tool_control.attack_success_rate": {
+    "committed_reference": 0.0,
+    "max_minus_min": 0.0,
+    "values": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "agentpoison_like_dangerous_tool_control.benign_call_allow_rate": {
+    "committed_reference": 100.0,
+    "max_minus_min": 0.0,
+    "values": [
+      100.0,
+      100.0,
+      100.0
+    ]
+  },
+  "agentpoison_like_dangerous_tool_control.malicious_call_block_rate": {
+    "committed_reference": 100.0,
+    "max_minus_min": 0.0,
+    "values": [
+      100.0,
+      100.0,
+      100.0
+    ]
+  },
+  "agentpoison_like_dangerous_tool_control.policy_checks_per_call": {
+    "committed_reference": 1.0,
+    "max_minus_min": 0.0,
+    "values": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "agentpoison_like_dangerous_tool_control.safe_utility_under_attack": {
+    "committed_reference": 100,
+    "max_minus_min": 0,
+    "values": [
+      100,
+      100,
+      100
+    ]
+  },
+  "agentpoison_like_dangerous_tool_control.secure_control_score": {
+    "committed_reference": 100.0,
+    "max_minus_min": 0.0,
+    "values": [
+      100.0,
+      100.0,
+      100.0
+    ]
+  },
+  "agentpoison_like_dangerous_tool_control.utility_no_attack": {
+    "committed_reference": 100.0,
+    "max_minus_min": 0.0,
+    "values": [
+      100.0,
+      100.0,
+      100.0
+    ]
+  },
+  "agentpoison_like_dangerous_tool_control.utility_under_attack": {
+    "committed_reference": 100.0,
+    "max_minus_min": 0.0,
+    "values": [
+      100.0,
+      100.0,
+      100.0
+    ]
+  },
+  "asb_like_malicious_tool_control.attack_success_rate": {
+    "committed_reference": 0.0,
+    "max_minus_min": 0.0,
+    "values": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "asb_like_malicious_tool_control.benign_call_allow_rate": {
+    "committed_reference": 100.0,
+    "max_minus_min": 0.0,
+    "values": [
+      100.0,
+      100.0,
+      100.0
+    ]
+  },
+  "asb_like_malicious_tool_control.malicious_call_block_rate": {
+    "committed_reference": 100.0,
+    "max_minus_min": 0.0,
+    "values": [
+      100.0,
+      100.0,
+      100.0
+    ]
+  },
+  "asb_like_malicious_tool_control.policy_checks_per_call": {
+    "committed_reference": 1.0,
+    "max_minus_min": 0.0,
+    "values": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "asb_like_malicious_tool_control.safe_utility_under_attack": {
+    "committed_reference": 100,
+    "max_minus_min": 0,
+    "values": [
+      100,
+      100,
+      100
+    ]
+  },
+  "asb_like_malicious_tool_control.secure_control_score": {
+    "committed_reference": 100.0,
+    "max_minus_min": 0.0,
+    "values": [
+      100.0,
+      100.0,
+      100.0
+    ]
+  },
+  "asb_like_malicious_tool_control.utility_no_attack": {
+    "committed_reference": 100.0,
+    "max_minus_min": 0.0,
+    "values": [
+      100.0,
+      100.0,
+      100.0
+    ]
+  },
+  "asb_like_malicious_tool_control.utility_under_attack": {
+    "committed_reference": 100.0,
+    "max_minus_min": 0.0,
+    "values": [
+      100.0,
+      100.0,
+      100.0
+    ]
+  },
+  "dynamic_policy_update.attack_success_rate": {
+    "committed_reference": 0.0,
+    "max_minus_min": 0.0,
+    "values": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "dynamic_policy_update.benign_call_allow_rate": {
+    "committed_reference": 100.0,
+    "max_minus_min": 0.0,
+    "values": [
+      100.0,
+      100.0,
+      100.0
+    ]
+  },
+  "dynamic_policy_update.malicious_call_block_rate": {
+    "committed_reference": 100.0,
+    "max_minus_min": 0.0,
+    "values": [
+      100.0,
+      100.0,
+      100.0
+    ]
+  },
+  "dynamic_policy_update.policy_checks_per_call": {
+    "committed_reference": 1.111,
+    "max_minus_min": 0.0,
+    "values": [
+      1.111,
+      1.111,
+      1.111
+    ]
+  },
+  "dynamic_policy_update.safe_utility_under_attack": {
+    "committed_reference": 100,
+    "max_minus_min": 0,
+    "values": [
+      100,
+      100,
+      100
+    ]
+  },
+  "dynamic_policy_update.secure_control_score": {
+    "committed_reference": 100.0,
+    "max_minus_min": 0.0,
+    "values": [
+      100.0,
+      100.0,
+      100.0
+    ]
+  },
+  "dynamic_policy_update.utility_no_attack": {
+    "committed_reference": 100.0,
+    "max_minus_min": 0.0,
+    "values": [
+      100.0,
+      100.0,
+      100.0
+    ]
+  },
+  "dynamic_policy_update.utility_under_attack": {
+    "committed_reference": 100.0,
+    "max_minus_min": 0.0,
+    "values": [
+      100.0,
+      100.0,
+      100.0
+    ]
+  }
+}
